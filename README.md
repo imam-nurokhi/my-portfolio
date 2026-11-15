@@ -25,7 +25,16 @@ npm run lint
 npm run build
 npm test           # Playwright checks against public/index.html
 BASE_URL=http://localhost:3000/ npm test   # same checks against a running server
+npm run assets     # rebuild public/og.jpg and the CV PDF from scripts/*.html
 ```
+
+Live at https://imamnurokhi.vercel.app/. The domain also appears in
+`src/app/site.ts` (robots.txt, sitemap.xml), in the canonical URL, og tags and
+JSON-LD in `public/index.html`, and in `scripts/cv.html` and `scripts/og.html`.
+
+The CV at `public/cv/Muhammad_Imam_Nurokhi_CV.pdf` is generated from
+`scripts/cv.html`; edit that file and run `npm run assets`, or replace the PDF
+with your own at the same path.
 
 Deploys run on Vercel only (no GitHub Actions): every push builds a preview and
 `main` deploys to production. The Vercel build runs `npm run lint && npm run build`;
