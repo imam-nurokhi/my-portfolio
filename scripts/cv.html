@@ -4,110 +4,109 @@
 <meta charset="utf-8">
 <title>Muhammad Imam Nurokhi – CV</title>
 <!-- Source for public/cv/Muhammad_Imam_Nurokhi_CV.pdf (npm run assets).
-     Single column, real text and standard headings so ATS parsers can read it.
-     Keep facts in sync with public/index.html. -->
+     Mirrors the owner's "OrgScale" CV, without the phone number because the
+     PDF is public. Single column, real text, standard headings for ATS. -->
 <style>
-  @page{size:A4;margin:16mm 16mm 14mm}
+  @page{size:A4;margin:13mm 15mm 11mm 18mm}
   *{box-sizing:border-box}
-  body{margin:0;font:10pt/1.45 "Helvetica Neue",Arial,sans-serif;color:#14243D}
-  h1{font-size:22pt;margin:0;letter-spacing:-.02em}
-  .role{font-size:11.5pt;font-weight:700;color:#274A78;margin:2px 0 6px}
-  .contact{font-size:9pt;color:#3d4a5c;margin:0}
-  .contact a{color:inherit;text-decoration:none}
+  body{margin:0;font:8.4pt/1.4 "DejaVu Sans",Verdana,sans-serif;color:#14243D}
+  a{color:inherit;text-decoration:none}
+  h1{font-size:19.5pt;font-weight:700;margin:0;line-height:1.15}
+  .role{font-size:10pt;color:#274A78;margin:1px 0 3px}
+  .contact{font-size:8pt;color:#5F6C7D;margin:0;padding-bottom:6px;border-bottom:1px solid #14243D}
   .contact span{white-space:nowrap}
-  .avail{margin:8px 0 0;font-size:9.5pt;font-weight:700}
-  h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.08em;color:#274A78;border-bottom:1px solid #C9D3DF;padding-bottom:3px;margin:14px 0 6px}
-  p{margin:0 0 6px}
-  ul{margin:2px 0 6px;padding-left:16px}
-  li{margin:0 0 2px}
-  .job{margin:0 0 8px;break-inside:avoid}
-  .job-h{display:flex;justify-content:space-between;gap:12px}
-  .job-h b{font-size:10.5pt}
-  .when{color:#5F6C7D;white-space:nowrap;font-size:9pt}
-  .co{color:#3d4a5c;font-style:italic}
-  .skills p{margin:0 0 3px}
-  .two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .two h3{font-size:9.5pt;margin:0 0 2px}
+  h2{font-size:9.5pt;font-weight:700;letter-spacing:.03em;color:#274A78;margin:9px 0 3px;padding-left:2px}
+  p{margin:0}
+  .sum{padding-left:2px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:7px 0 0}
+  .stats div{padding:2px 8px 2px 2px;border-left:1px solid #D9DFE7}
+  .stats div:first-child{border-left:0}
+  .stats div+div{padding-left:6px}
+  .stats b{display:block;font-size:9pt}
+  .stats span{color:#5F6C7D;font-size:7.7pt}
+  .job{margin:0 0 4px;break-inside:avoid}
+  .job-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:5px}
+  .job-h b{font-size:9pt}
+  .job-h .co{color:#274A78;font-size:9pt}
+  .when{color:#5F6C7D;white-space:nowrap;font-size:8.2pt;padding-right:18px}
+  ul{margin:1px 0 0;padding-left:18px}
+  li{margin:0}
+  .list p{padding-left:2px}
 </style>
 </head>
 <body>
 <header>
   <h1>Muhammad Imam Nurokhi</h1>
-  <p class="role">Tech Lead &amp; Software Architect</p>
-  <p class="contact"><span>Jakarta, Indonesia (GMT+7)</span> · <span><a href="mailto:mimamnuro@gmail.com">mimamnuro@gmail.com</a></span> · <span><a href="https://imamnurokhi.vercel.app/">imamnurokhi.vercel.app</a></span><br><span><a href="https://id.linkedin.com/in/muhammad-imam-nurokhi">linkedin.com/in/muhammad-imam-nurokhi</a></span> · <span><a href="https://github.com/imam-nurokhi">github.com/imam-nurokhi</a></span></p>
-  <p class="avail">Open to remote Tech Lead / Architect roles · GMT+7 · APAC, AU/NZ and US-overlap hours</p>
+  <p class="role">Tech Lead &amp; Software Architect · Backend Product Engineering</p>
+  <p class="contact"><span>Jakarta, Indonesia (GMT+7) · Open to remote</span> · <span><a href="mailto:mimamnuro@gmail.com">mimamnuro@gmail.com</a></span><br><span><a href="https://id.linkedin.com/in/muhammad-imam-nurokhi">linkedin.com/in/muhammad-imam-nurokhi</a></span> · <span><a href="https://github.com/imam-nurokhi">github.com/imam-nurokhi</a></span> · <span><a href="https://imamnurokhi.vercel.app/">imamnurokhi.vercel.app</a></span></p>
 </header>
 
-<h2>Summary</h2>
-<p>Tech Lead with 11+ years building and modernising enterprise platforms for audit and certification, finance and ERP, e-commerce and digital media. I work where technical leadership, software architecture, IT business analysis and hands-on engineering meet. At Nexora Technology I lead a 4–5 person engineering team across 20+ internal and client applications, from discovery and solution architecture to PR review, UAT and release gates, and I stay hands-on in Go, Java/Spring Boot, Node.js, React/Next.js and PostgreSQL. I also build AI-assisted engineering workflows with guardrails: isolated Git worktrees, human approval before anything merges, and an audit trail for every action.</p>
+<h2>SUMMARY</h2>
+<p class="sum">Tech Lead and software architect with 11+ years building and modernising enterprise B2B platforms in audit and certification, finance SaaS and e-commerce. I lead a 4–5 person engineering team across 20+ internal and client applications, from discovery and solution design to PR review, UAT and release gates, while staying hands-on in Go, Java/Spring Boot and Node.js backends on PostgreSQL. Comfortable working fully remote with overlap to Malaysian hours.</p>
+<div class="stats">
+  <div><b>11+</b><span>years in software</span></div>
+  <div><b>4–5</b><span>engineers led</span></div>
+  <div><b>20+</b><span>apps in scope</span></div>
+  <div><b>366</b><span>agent-harness tests</span></div>
+</div>
 
-<h2>Experience</h2>
+<h2>EXPERIENCE</h2>
 <div class="job">
   <div class="job-h"><span><b>Tech Lead</b> · <span class="co">Nexora Technology, Jakarta</span></span><span class="when">Dec 2025 – Present</span></div>
   <ul>
-    <li>Lead a 4–5 person team (software, DevOps, QA) across 20+ group and client applications, from kickoff to go-live.</li>
-    <li>Authored SPEC-001 and the team’s development standard: a repository per app, an OIDC identity hub (Auth Code + PKCE), fail-closed RBAC and one CI/CD standard.</li>
-    <li>Run planning, defect triage and PR review; report status with development, staging, UAT and production kept separate.</li>
-    <li>Took KMS (ISO 9001 clause 7.5 document control) to production and ran its Phase 1 rollout with HR, Legal and Marketing.</li>
-    <li>Built a governed AI agent harness: role-bound agents with one Git worktree per task, owner approval before any pull request merges, 366 core tests passing (19 Sep snapshot).</li>
+    <li>Lead a 4–5 person team (software, DevOps, QA) across 20+ group and client applications, from kickoff to go-live; run planning, defect triage and PR review.</li>
+    <li>Authored SPEC-001, the platform standard for the app suite: one repository per app, an OIDC identity hub (Auth Code + PKCE), fail-closed RBAC and one CI/CD standard.</li>
+    <li>NexFinance: tech lead and business analyst for a multi-tenant finance SaaS for schools and foundations (billing, payroll, two-step approvals, ISAK 335 reporting); led the first client kickoff and migration mapping.</li>
+    <li>KMS: took ISO 9001 document control (five-dimension access rules, approval pipeline, audit trail) to production and ran the Phase 1 rollout with HR, Legal and Marketing.</li>
+    <li>NEXONE / SUPPORT: hands-on in Go authorization and two-way Slack/helpdesk integrations; closed a CI gap where deploys reported success without shipping.</li>
+    <li>OneAlpha (client: CBQA Global): principal engineer and architect for the modernisation of the certification body's system of record, from lead to proposal, audit and certificate.</li>
   </ul>
 </div>
 <div class="job">
   <div class="job-h"><span><b>Senior IT Programmer</b> · <span class="co">CBQA Global, Jakarta</span></span><span class="when">Feb 2024 – Dec 2025</span></div>
   <ul>
-    <li>Developed and modernised the audit and certification applications (Audit-Q v1/v2) and started the move to OneAlpha, the certification body’s system of record.</li>
+    <li>Developed and modernised the audit and certification platform (Audit-Q v1/v2) and started the migration to OneAlpha (Java 21, Spring Boot, Keycloak, PostGIS).</li>
+    <li>Set up pull-based continuous deployment with automatic rollback for the dev environment.</li>
     <li>Worked with accreditation, operations and technical teams on requirements, data migration and UAT.</li>
   </ul>
 </div>
 <div class="job">
+  <div class="job-h"><span><b>Independent IT Consultant (part-time)</b> · <span class="co">Self-employed</span></span><span class="when">Jun 2019 – Present</span></div>
+  <ul><li>Websites, corporate portals and digital sales tools for clients including PT PLN Energi Gas and Beli Royal Enfield; custom Odoo 18 (Python) modules for an insurance brokerage.</li></ul>
+</div>
+<div class="job">
   <div class="job-h"><span><b>Full-Stack Engineer</b> · <span class="co">Prifat Talenta Indonesia</span></span><span class="when">Nov 2022 – Feb 2024</span></div>
-  <ul><li>Built the corporate website and CMS, and hybrid Android and iOS apps with Ionic and TypeScript.</li></ul>
+  <ul><li>Built the corporate website and CMS, plus hybrid Android and iOS apps with Ionic and TypeScript.</li></ul>
 </div>
 <div class="job">
   <div class="job-h"><span><b>Back End Engineer</b> · <span class="co">Asumsi</span></span><span class="when">May 2021 – Oct 2021</span></div>
-  <ul><li>Improved backend APIs and data services for a digital media platform.</li></ul>
 </div>
 <div class="job">
   <div class="job-h"><span><b>Product Development Team Lead</b> · <span class="co">Telunjuk.com</span></span><span class="when">Jul 2019 – Feb 2021</span></div>
-  <ul><li>Led engineering for Compas, an e-commerce market intelligence and automated price-tracking platform (crawling, reporting, SEO, data processing at scale).</li></ul>
+  <ul><li>Led engineering for Compas, an e-commerce market-intelligence and automated price-tracking platform (crawling, reporting, data processing at scale).</li></ul>
 </div>
 <div class="job">
   <div class="job-h"><span><b>Product Engineer</b> · <span class="co">Telunjuk.com</span></span><span class="when">Dec 2015 – Jul 2019</span></div>
-  <ul><li>CMS, web crawlers, scheduled jobs, search and caching with PHP, MySQL, Elasticsearch, SOLR and Redis.</li></ul>
+  <ul><li>CMS, crawlers, scheduled jobs, search and caching (PHP, MySQL, Elasticsearch, SOLR, Redis).</li></ul>
 </div>
 <div class="job">
   <div class="job-h"><span><b>Web Developer</b> · <span class="co">BilineDev</span></span><span class="when">Aug 2015 – Nov 2015</span></div>
-  <ul><li>Guest registration, room reservation and task management apps with CodeIgniter and MySQL.</li></ul>
-</div>
-<div class="job">
-  <div class="job-h"><span><b>Independent IT Consultant</b> · <span class="co">Part-time, alongside the roles above</span></span><span class="when">Jun 2019 – Present</span></div>
-  <ul><li>Websites, corporate portals and digital sales tools for clients including PT PLN Energi Gas and Beli Royal Enfield, plus custom Odoo 18 modules for an insurance brokerage.</li></ul>
 </div>
 
-<h2>Selected projects</h2>
-<ul>
-  <li><b>NEXONE</b> (production, internal): project and delivery platform with Slack integration, access control and two-way task sync. Tech Lead, hands-on in authorization and integrations. Go, Gin, PostgreSQL, React.</li>
-  <li><b>KMS</b> (production since Oct 2026): document control with five-dimension access rules, an approval pipeline, watermarking and a full audit trail. NestJS, PostgreSQL, Redis, Next.js.</li>
-  <li><b>Nexora SuperApp &amp; SSO</b> (dev and staging): single login and app launcher; architect of SPEC-001 (OIDC, fail-closed RBAC). Next.js, Auth.js, NestJS.</li>
-  <li><b>NexFinance</b> (client implementation): multi-tenant finance SaaS for schools and foundations. Tech Lead and business analyst. Node.js, PostgreSQL, Next.js.</li>
-  <li><b>OneAlpha</b> (production, modernising): certification CRM and audit platform; principal engineer and architect for the modernisation. React, Keycloak, Java 21, Spring Boot, PostGIS.</li>
-  <li><b>AI-assisted engineering</b> (live, internal): agent harness with owner-approved merges; read-only product Q&amp;A assistant; meeting-minutes bot with local transcription.</li>
-</ul>
-
-<h2>Skills</h2>
-<div class="skills">
-  <p><b>Leadership &amp; delivery:</b> technical leadership, mentoring, Agile/Scrum, roadmaps and forecasts, UAT and release gates, stakeholder management.</p>
-  <p><b>Business analysis:</b> discovery, PRDs, business rules, gap analysis, prototype reviews, UAT scenarios, build-or-buy decisions.</p>
-  <p><b>Architecture:</b> system design, microservices, API contracts, multi-tenant SaaS, RBAC, SSO with Keycloak and OIDC (Auth Code + PKCE), data modelling.</p>
-  <p><b>Backend &amp; data:</b> Go (Gin, GORM, pgx), Java 21/Spring Boot, Node.js (Express, NestJS), PHP/Laravel, PostgreSQL/PostGIS, MySQL, Redis, Elasticsearch.</p>
-  <p><b>Frontend &amp; platform:</b> React, Next.js, TypeScript, Tailwind CSS, Ionic, Docker, Linux, Nginx/Traefik, GitHub Actions, Prometheus, Grafana, Playwright.</p>
-  <p><b>AI &amp; automation:</b> Claude Code, Codex CLI, MCP, Git worktrees, approval-gated agent pipelines, faster-whisper, Telegram, Slack and Outline APIs.</p>
+<h2>SKILLS</h2>
+<div class="list">
+  <p><b>Backend:</b> Go (Gin, GORM, pgx), Java 21 / Spring Boot, Node.js (Express, NestJS), PHP / Laravel</p>
+  <p><b>Data:</b> PostgreSQL / PostGIS, MySQL, Redis, Elasticsearch, data modelling and migration</p>
+  <p><b>Architecture:</b> Multi-tenant SaaS, microservices, API contracts, RBAC, SSO with Keycloak and OIDC</p>
+  <p><b>Platform:</b> Docker, Linux, Nginx/Traefik, GitHub Actions, Prometheus, Grafana, Playwright</p>
+  <p><b>Leadership &amp; AI:</b> Technical leadership, mentoring, Agile/Scrum, release gates, business analysis; approval-gated AI agent pipelines (Claude Code, MCP)</p>
 </div>
 
-<div class="two">
-  <div><h2>Education</h2><h3>Diploma in Information Technology</h3><p>Universitas Indonesia, 2013–2015</p></div>
-  <div><h2>Certifications</h2><p>ISO/IEC 27001:2022 Awareness<br>Data Privacy Protection in Organizations (2024)<br>Advanced SQL for Data Scientists (2019)</p></div>
-  <div><h2>Languages</h2><p>Indonesian (native)<br>English (professional working proficiency)</p></div>
+<h2>EDUCATION, CERTIFICATIONS &amp; LANGUAGES</h2>
+<div class="list">
+  <p><b>Diploma in Information Technology</b>, Universitas Indonesia, 2013–2015</p>
+  <p><b>Certifications:</b> ISO/IEC 27001:2022 Awareness · Data Privacy Protection (2024) · Advanced SQL (2019)</p>
+  <p><b>Languages:</b> Indonesian (native), English (professional working proficiency)</p>
 </div>
 </body>
 </html>

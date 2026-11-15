@@ -33,8 +33,9 @@ Live at https://imamnurokhi.vercel.app/. The domain also appears in
 JSON-LD in `public/index.html`, and in `scripts/cv.html` and `scripts/og.html`.
 
 The CV at `public/cv/Muhammad_Imam_Nurokhi_CV.pdf` is generated from
-`scripts/cv.html`; edit that file and run `npm run assets`, or replace the PDF
-with your own at the same path.
+`scripts/cv.html`, which mirrors the "OrgScale" CV without the phone number
+(the PDF is public). Edit that file and run `npm run assets`; `npm test`
+checks it stays one A4 page, has no phone number and links the current domain.
 
 Deploys run on Vercel only (no GitHub Actions): every push builds a preview and
 `main` deploys to production. The Vercel build runs `npm run lint && npm run build`;
