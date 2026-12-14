@@ -13,7 +13,7 @@ const FILE = pub("index.html");
 const BASE = process.env.BASE_URL;
 const URL_UNDER_TEST = BASE || pathToFileURL(FILE).href;
 
-const SITE = "https://imamnurokhi.vercel.app/";
+const SITE = "https://mimamnurokhi.my.id/";
 const CV_PATH = "cv/Muhammad_Imam_Nurokhi_CV.pdf";
 
 let browser, page;

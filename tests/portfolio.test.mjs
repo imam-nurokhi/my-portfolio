@@ -121,7 +121,7 @@ test("interactions work: language, filter, project dialog", async () => {
 
   await page.locator(".pcard .c-open").first().click();
   assert.equal(await page.locator("#detail[open]").count(), 1);
-  assert.equal(await page.locator("#d-title").textContent(), "NEXONE");
+  assert.equal(await page.locator("#d-title").textContent(), "NexProject");
   await page.click("#d-close");
   assert.equal(await page.locator("#detail[open]").count(), 0);
   assert.deepEqual(errors, []);

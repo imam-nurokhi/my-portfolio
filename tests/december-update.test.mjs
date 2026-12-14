@@ -1,0 +1,121 @@
+// December 2026 update: custom domain, light theme by default, and the
+// Selected Work section refreshed to the current status of each platform
+// without exposing internal dev/staging environments.
+// Same targets as portfolio.test.mjs: public/index.html by default, or a
+// running server when BASE_URL is set.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+
+const ROOT = new URL("../", import.meta.url);
+const read = (p) => readFileSync(fileURLToPath(new URL(p, ROOT)), "utf8");
+const URL_UNDER_TEST = process.env.BASE_URL || pathToFileURL(fileURLToPath(new URL("public/index.html", ROOT))).href;
+const DOMAIN = "mimamnurokhi.my.id";
+
+let browser, page;
+
+before(async () => {
+  browser = await chromium.launch();
+  page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(URL_UNDER_TEST, { waitUntil: "load" });
+});
+
+after(async () => {
+  await browser?.close();
+});
+
+// ---------- domain ----------
+
+test("no source still points at the old vercel.app domain", () => {
+  for (const f of ["public/index.html", "src/app/site.ts", "scripts/cv.html", "scripts/og.html", "README.md"]) {
+    assert.doesNotMatch(read(f), /imamnurokhi\.vercel\.app/, `${f} still mentions imamnurokhi.vercel.app`);
+  }
+  assert.match(read("src/app/site.ts"), new RegExp(`SITE_URL = "https://${DOMAIN}"`));
+  assert.match(read("scripts/og.html"), new RegExp(`>${DOMAIN.replace(/\./g, "\\.")}<`));
+});
+
+// ---------- light theme by default ----------
+
+const bgOf = (p) => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+const LIGHT_BG = "rgb(245, 243, 236)"; // --bg #F5F3EC
+const DARK_BG = "rgb(11, 21, 36)"; // --bg #0B1524
+
+test("a visitor whose OS prefers dark still gets the light theme", async () => {
+  const ctx = await browser.newContext({ colorScheme: "dark" });
+  const p = await ctx.newPage();
+  await p.goto(URL_UNDER_TEST, { waitUntil: "load" });
+  assert.equal(await bgOf(p), LIGHT_BG);
+  assert.notEqual(await p.getAttribute("html", "data-theme"), "dark");
+  await ctx.close();
+});
+
+test("the theme button switches to dark and the choice persists", async () => {
+  const ctx = await browser.newContext({ colorScheme: "dark" });
+  const p = await ctx.newPage();
+  await p.goto(URL_UNDER_TEST, { waitUntil: "load" });
+  await p.click("#theme");
+  assert.equal(await p.getAttribute("html", "data-theme"), "dark");
+  assert.equal(await bgOf(p), DARK_BG);
+  await p.reload({ waitUntil: "load" });
+  assert.equal(await bgOf(p), DARK_BG, "dark choice did not survive a reload");
+  await p.click("#theme");
+  assert.equal(await bgOf(p), LIGHT_BG);
+  await ctx.close();
+});
+
+test("browser chrome colour is the light one", async () => {
+  const metas = await page.$$eval('meta[name="theme-color"]', (ms) => ms.map((m) => m.content));
+  assert.deepEqual(metas, ["#F5F3EC"]);
+});
+
+// ---------- Selected Work ----------
+
+const STATUS_SEL = "#cards .c-status, #cards .t-head span";
+const statusTexts = () => page.$$eval(STATUS_SEL, (els) => els.map((e) => e.textContent.trim()));
+const NO_ENV = /\bdev\b|development|staging/i;
+
+test("status labels do not expose dev or staging, in English and Indonesian", async () => {
+  for (const lang of ["en", "id"]) {
+    for (const s of await statusTexts()) assert.doesNotMatch(s, NO_ENV, `${lang}: status "${s}"`);
+    await page.click("#lang");
+  }
+});
+
+test("cards, bars and structured data do not mention staging", async () => {
+  const roles = await page.$$eval("#cards .c-role", (els) => els.map((e) => e.textContent));
+  for (const r of roles) assert.doesNotMatch(r, /staging/i, r);
+  const bars = await page.$$eval("#cards .bars", (els) => els.map((e) => e.getAttribute("aria-label")));
+  for (const b of bars) assert.doesNotMatch(b, NO_ENV, `bars aria-label "${b}"`);
+  const ld = await page.locator('script[type="application/ld+json"]').textContent();
+  assert.doesNotMatch(ld, /staging/i);
+});
+
+const card = (title) => page.locator(".pcard", { has: page.locator(".c-open", { hasText: title }) });
+const track = (c, name) => c.locator(".tracks > div", { has: page.locator(`.t-head b`, { hasText: name }) });
+
+test("platform statuses reflect December 2026", async () => {
+  const np = card("NexProject");
+  assert.equal(await np.count(), 1, "NEXONE card should be renamed to NexProject");
+  assert.match(await np.locator(".c-desc").textContent(), /formerly NEXONE/);
+
+  const nf = card("NexFinance");
+  assert.equal((await nf.locator(".c-status").textContent()).trim(), "Client UAT");
+  assert.equal((await track(nf, "NexFinance").locator(".t-head span").textContent()).trim(), "Client UAT");
+  assert.equal((await track(nf, "Tenant edition").locator(".t-head span").textContent()).trim(), "In progress");
+
+  const mods = card("NexServe");
+  assert.equal((await track(mods, "NexServe").locator(".t-head span").textContent()).trim(), "Live since Nov 2026");
+  assert.equal(await track(mods, "NexServe").locator(".bars i.on").count(), 5);
+  assert.equal((await track(mods, "NexAcademy").locator(".t-head span").textContent()).trim(), "Internal testing");
+
+  const sa = card("SuperApp");
+  assert.equal((await sa.locator(".c-status").textContent()).trim(), "SSO rollout");
+});
+
+test("the 'also led' list uses the new Nex product names", async () => {
+  const also = await page.locator(".also").textContent();
+  for (const n of ["NexUMKM", "NexWorkshop", "NexPOS"]) assert.ok(also.includes(n), `missing ${n}`);
+  assert.doesNotMatch(also, /NEXONE SME/);
+});

@@ -28,7 +28,7 @@ BASE_URL=http://localhost:3000/ npm test   # same checks against a running serve
 npm run assets     # rebuild public/og.jpg and the CV PDF from scripts/*.html
 ```
 
-Live at https://imamnurokhi.vercel.app/. The domain also appears in
+Live at https://mimamnurokhi.my.id/. The domain also appears in
 `src/app/site.ts` (robots.txt, sitemap.xml), in the canonical URL, og tags and
 JSON-LD in `public/index.html`, and in `scripts/cv.html` and `scripts/og.html`.
 

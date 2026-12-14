@@ -28,7 +28,8 @@ test("CV has no phone number", { skip: !hasPoppler }, () => {
 
 test("CV links to the current domain and profiles", { skip: !hasPoppler }, () => {
   const t = text();
-  assert.match(t, /imamnurokhi\.vercel\.app/);
+  assert.match(t, /mimamnurokhi\.my\.id/);
+  assert.doesNotMatch(t, /vercel\.app/);
   assert.doesNotMatch(t, /portfolio-nu-azure-20/);
   for (const s of ["mimamnuro@gmail.com", "linkedin.com/in/muhammad-imam-nurokhi", "github.com/imam-nurokhi"]) {
     assert.ok(t.includes(s), `missing ${s}`);
