@@ -26,6 +26,7 @@ npm run build
 npm test           # Playwright checks against public/index.html
 BASE_URL=http://localhost:3000/ npm test   # same checks against a running server
 npm run assets     # rebuild public/og.jpg and the CV PDF from scripts/*.html
+npm run scenes     # rebuild public/js/scenes.js (three.js hero network + contact globe) from scripts/scenes.src.mjs
 ```
 
 Live at https://mimamnurokhi.my.id/. The domain also appears in

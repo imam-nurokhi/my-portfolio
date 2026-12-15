@@ -135,6 +135,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arch{position:relative;width:min(100%,430px);aspect-ratio:3/4;border-radius:999px 999px 20px 20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 70px rgba(12,28,53,.12)}
 .arch img{width:100%;height:112%;object-fit:cover;transform:translate3d(0,-5%,0);will-change:transform}
 
+/* 3D layer (three.js); the CSS halo is the fallback */
+.scene{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.has-3d>.scene{opacity:1}
+.hero-visual .scene{width:150%;height:125%;left:-25%;top:-12%;z-index:0}
+.hero-visual.has-3d .halo{opacity:.55}
+.hero-visual .arch{z-index:1}
+.c-main .scene{width:min(58vw,760px);aspect-ratio:1;right:-6%;top:50%;transform:translateY(-50%);z-index:0}
+.c-main>*:not(.scene):not(.big-arrow){position:relative;z-index:1}
+.c-main>.big-arrow{z-index:1}
+.contact{position:relative;overflow:hidden}
+
+
+/* gradient accents */
+.h2 em,.acc,.c-main h2 em{background:linear-gradient(100deg,var(--accent) 0%,var(--g1) 45%,var(--g0) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
+.acc i{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.c-main h2 em{background-image:linear-gradient(100deg,#B3C8E0 0%,#7FD3A8 55%,#B3C8E0 100%)}
+@keyframes sheen{to{background-position:100% 0}}
+.dot{position:relative}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--accent);animation:ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ping{from{opacity:.7;transform:scale(.6)}to{opacity:0;transform:scale(2.2)}}
+
 /* ===== shared section bits ===== */
 .num{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
 .h2{font-weight:800;font-size:clamp(2.4rem,5.4vw,5.6rem);line-height:1.06;letter-spacing:-.07em;margin:26px 0 20px}
@@ -171,7 +192,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .legend i.wip{background:repeating-linear-gradient(135deg,var(--g2) 0 3px,transparent 3px 6px);outline:1px solid var(--g2)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcard{position:relative;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-height:330px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s,box-shadow .3s}
-.pcard:hover,.pcard:focus-within{transform:translateY(-6px);border-color:var(--accent-2);box-shadow:0 18px 40px rgba(12,28,53,.08)}
+.pcard{isolation:isolate}
+.pcard::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 13%,transparent),transparent 60%)}
+.pcard::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:linear-gradient(90deg,var(--g0),var(--g1),var(--g2),var(--g3),var(--g4));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pcard:hover::before,.pcard:focus-within::before{opacity:1}
+.pcard:hover::after,.pcard:focus-within::after{transform:scaleX(1)}
+.pcard:hover,.pcard:focus-within{transform:translateY(-6px);border-color:var(--accent-2);box-shadow:0 24px 50px rgba(12,28,53,.12)}
+.pcard h3{transition:color .25s}
+.pcard:hover h3{color:var(--accent)}
 .pcard[hidden]{display:none}
 .js .pcard.pre{opacity:0;transform:translateY(30px)}
 .pcard.show{transition:opacity .6s,transform .7s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
@@ -221,7 +249,9 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 /* ===== AI lab ===== */
 .ai{background:var(--bg);padding:clamp(90px,11vw,140px) 0}
 .ai-list{list-style:none;margin:clamp(40px,5vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(30px,5vw,70px);border-bottom:1px solid var(--line)}
-.ai-list li{padding:20px 0;border-top:1px solid var(--line)}
+.ai-list li{padding:20px 0;border-top:1px solid var(--line);transition:padding .3s cubic-bezier(.22,1,.36,1),background .3s}
+.ai-list li:hover{padding-left:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%)}
+.ai-list li:hover h3{color:var(--accent)}
 .ai-list header{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .ai-list h3{margin:0;font-size:1.15rem;letter-spacing:-.04em}
 .pill{flex:none;font:.64rem var(--mono);letter-spacing:.05em;padding:4px 9px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
@@ -273,8 +303,9 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 .c-main h2 em{font-style:normal;color:#B3C8E0}
 .big-arrow{position:absolute;right:1%;bottom:22%;width:clamp(72px,9vw,128px);height:clamp(72px,9vw,128px);border:2px solid #D7E3EF;border-radius:50%;display:grid;place-items:center;font-size:clamp(30px,4vw,60px);text-decoration:none;transition:transform .35s,background .35s,color .35s}
 .big-arrow:hover{transform:rotate(45deg);background:#F8F5ED;color:#142B4C}
-.c-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
-.c-links a{display:block;padding:20px;border:1px solid rgba(215,227,239,.25);border-radius:4px;text-decoration:none;transition:background .25s,border-color .25s}
+.c-links{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+.c-links a{display:block;padding:20px;border:1px solid rgba(215,227,239,.25);border-radius:4px;text-decoration:none;transition:background .25s,border-color .25s,transform .3s;background:rgba(20,43,76,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.c-links a:hover{transform:translateY(-3px)}
 .c-links a:hover{background:rgba(248,245,237,.06);border-color:#D7E3EF}
 .c-links small{display:block;color:#A9BDD4;font:.66rem var(--mono);letter-spacing:.07em}
 .c-links strong{display:block;font-size:1.02rem;margin-top:6px;word-break:break-word}
@@ -314,6 +345,8 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   .hero-sub p{font-size:.9rem}
   .circle{width:52px;height:52px;font-size:20px}
   .arch{width:100%;max-width:360px}
+  .hero-visual .scene{width:130%;left:-15%}
+  .c-main .scene{width:120vw;right:-45%;top:30%;opacity:.55}
   .head-row{display:block}
   .head-row .intro{margin-top:18px}
   .facts div:nth-child(even){padding-left:14px}
@@ -396,8 +429,9 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
         <a class="circle" href="#work" aria-label="See selected work"><svg class="ar"><use href="#se"/></svg></a>
       </div>
     </div>
-    <div class="hero-visual">
+    <div class="hero-visual" data-3d>
       <div class="halo" aria-hidden="true"></div>
+      <canvas class="scene" data-scene="hero" aria-hidden="true"></canvas>
       <div class="arch"><img id="hero-img" src="img/hero.webp" width="540" height="720" alt="Muhammad Imam Nurokhi, Tech Lead, at his desk with a laptop" fetchpriority="high" decoding="async"></div>
     </div>
   </div>
@@ -664,7 +698,8 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 <section class="contact" id="contact" aria-labelledby="ct-h">
   <div class="wrap">
     <div class="num mono"><span data-i18n="c-num">06 / GET IN TOUCH</span><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
-    <div class="c-main">
+    <div class="c-main" data-3d>
+      <canvas class="scene globe" data-scene="globe" aria-hidden="true"></canvas>
       <p class="avail mono" data-i18n="avail">Open to remote Tech Lead / Architect roles · GMT+7 · APAC, AU/NZ and US-overlap hours</p>
       <p class="mono" data-i18n="c-k">HIRING A TECH LEAD OR ARCHITECT?</p>
       <h2 id="ct-h"><span data-i18n="c-l1">Let’s make</span><br><em data-i18n="c-l2">it meaningful.</em></h2>
@@ -883,6 +918,35 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   $('#d-close').addEventListener('click',closeDlg);
   dlg.addEventListener('click',function(e){ if(e.target===dlg) closeDlg(); });
   dlg.addEventListener('close',function(){ lastFocus&&lastFocus.focus({preventScroll:true}); });
+
+  /* ---------- facts count up ---------- */
+  var facts=$$('.facts strong').filter(function(el){return /^\d+\+?$/.test(el.textContent);});
+  if(!reduce&&facts.length){
+    var fio=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting) return; fio.unobserve(e.target);
+      var el=e.target, txt=el.textContent, end=parseInt(txt,10), suf=txt.replace(/^\d+/,''), t0=null;
+      el.style.minWidth=el.offsetWidth+'px';
+      (function step(now){ t0=t0||now; var k=Math.min(1,(now-t0)/1300), v=Math.round(end*(1-Math.pow(1-k,3)));
+        el.textContent=v+suf; if(k<1) requestAnimationFrame(step); else el.textContent=txt; })(performance.now());
+    });},{threshold:.6});
+    facts.forEach(function(el){fio.observe(el);});
+  }
+
+  /* ---------- card spotlight ---------- */
+  if(matchMedia('(hover: hover)').matches){
+    cards.forEach(function(c){
+      c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--mx',(x*100).toFixed(1)+'%'); c.style.setProperty('--my',(y*100).toFixed(1)+'%'); });
+    });
+  }
+
+  /* ---------- 3D scenes: three.js, fetched after load and idle ---------- */
+  function load3d(){
+    var cs=$$('canvas[data-scene]'); if(!cs.length) return;
+    if(navigator.connection&&navigator.connection.saveData){ cs.forEach(function(c){c.dataset.state='fallback';}); return; }
+    var s=document.createElement('script'); s.src='js/scenes.js'; s.async=true; document.body.appendChild(s);
+  }
+  function idle(fn){ (window.requestIdleCallback||function(f){setTimeout(f,200);})(fn,{timeout:1500}); }
+  if(document.readyState==='complete') idle(load3d); else addEventListener('load',function(){idle(load3d);});
 
   /* ---------- init ---------- */
   frame(); updateCount();
