@@ -133,6 +133,16 @@ test("statuses reflect December 2026", async () => {
   assert.match(await card("NexProject").locator(".c-desc").textContent(), /formerly NEXONE/);
 });
 
+test("OneGRC is the multi-framework audit platform with BBS in production", async () => {
+  assert.equal(await statusOf("OneGRC"), "Production");
+  assert.equal(await card("OneGRC").locator(".t-head").count(), 0, "OneGRC no longer shows two tracks");
+  assert.equal(await onBars("OneGRC"), 5);
+  const desc = await card("OneGRC").locator(".c-desc").textContent();
+  for (const s of ["multi-framework", "Behavior-Based Safety", "Bradley Curve", "ISO 27001"]) assert.ok(desc.includes(s), `desc missing ${s}`);
+  const html = read("public/index.html");
+  for (const s of ["Assessment engine", "13-site", "SuperApp stack (target)", "Tolan"]) assert.ok(!html.includes(s), `${s} still on the page`);
+});
+
 test("filters and counters match 14 projects", async () => {
   assert.equal((await page.locator('.filter[data-f="all"] span').nth(1).textContent()).trim(), "14");
   assert.match(await page.locator("#count").textContent(), /SHOWING 14 PROJECTS/);

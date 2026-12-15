@@ -36,6 +36,15 @@ test("CV links to the current domain and profiles", { skip: !hasPoppler }, () =>
   }
 });
 
+test("CV names current projects, including OneGRC", { skip: !hasPoppler }, () => {
+  const t = text();
+  assert.ok(t.includes("NexProject / Service Desk:"), "missing NexProject / Service Desk");
+  assert.doesNotMatch(t, /NEXONE|SUPPORT:/);
+  assert.ok(t.includes("OneGRC (client: CBQA Global)"), "missing OneGRC");
+  assert.match(t, /Behavior-\s?Based Safety/);
+  assert.doesNotMatch(t, /Tolan/);
+});
+
 test("CV carries the OrgScale content", { skip: !hasPoppler }, () => {
   const t = text();
   for (const s of [
