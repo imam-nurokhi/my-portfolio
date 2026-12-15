@@ -48,10 +48,11 @@ test("CV names current projects, including OneGRC", { skip: !hasPoppler }, () =>
 test("CV carries the OrgScale content", { skip: !hasPoppler }, () => {
   const t = text();
   for (const s of [
-    "Tech Lead & Software Architect · Backend Product Engineering",
+    "Tech Lead, Product & Project Manager · Backend Product Engineering",
     "Jakarta, Indonesia (GMT+7) · Open to remote",
     "Comfortable working fully remote with overlap to Malaysian hours.",
-    "agent-harness tests",
+    "AI Agent tests",
+    "later renamed Compas",
     "Authored SPEC-001, the platform standard for the app suite",
     "NexFinance: tech lead and business analyst",
     "closed a CI gap where deploys reported success without shipping",

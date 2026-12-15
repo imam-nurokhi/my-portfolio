@@ -72,36 +72,30 @@ test("browser chrome colour is the light one", async () => {
 
 // ---------- Selected Work ----------
 
-const STATUS_SEL = "#cards .c-status, #cards .t-head span";
-const statusTexts = () => page.$$eval(STATUS_SEL, (els) => els.map((e) => e.textContent.trim()));
-const NO_ENV = /\bdev\b|development|staging/i;
+const card = (title) => page.locator(".pcard", { has: page.locator(".c-open", { hasText: title }) });
+const descOf = async (title) => (await card(title).locator(".c-desc").textContent()).trim();
 
-test("status labels do not expose dev or staging, in English and Indonesian", async () => {
-  for (const lang of ["en", "id"]) {
-    for (const s of await statusTexts()) assert.doesNotMatch(s, NO_ENV, `${lang}: status "${s}"`);
-    await page.click("#lang");
+test("cards carry no release status, legend or progress bars", async () => {
+  for (const sel of [".legend", "#cards .c-status", "#cards .bars", "#cards .tracks", "#d-status", "#d-tracks"]) {
+    assert.equal(await page.locator(sel).count(), 0, `${sel} is still on the page`);
   }
+  const html = read("public/index.html");
+  assert.doesNotMatch(html, /release gate it has actually passed|gerbang rilis terakhir/);
 });
 
-test("cards, bars and structured data do not mention staging", async () => {
+test("roles and structured data do not mention staging", async () => {
   const roles = await page.$$eval("#cards .c-role", (els) => els.map((e) => e.textContent));
   for (const r of roles) assert.doesNotMatch(r, /staging/i, r);
-  const bars = await page.$$eval("#cards .bars", (els) => els.map((e) => e.getAttribute("aria-label")));
-  for (const b of bars) assert.doesNotMatch(b, NO_ENV, `bars aria-label "${b}"`);
   const ld = await page.locator('script[type="application/ld+json"]').textContent();
   assert.doesNotMatch(ld, /staging/i);
 });
-
-const card = (title) => page.locator(".pcard", { has: page.locator(".c-open", { hasText: title }) });
-const statusOf = async (title) => (await card(title).locator(".c-status").textContent()).trim();
-const onBars = (title) => card(title).locator(".bars i.on").count();
 
 test("Selected Work lists the agreed projects, grouped by company", async () => {
   const titles = await page.$$eval("#cards .c-open", (els) => els.map((e) => e.textContent.trim()));
   assert.deepEqual(titles, [
     "NexProject", "KMS", "SuperApp & SSO", "NexFinance", "NEXA", "NexPOS",
     "Service Desk", "OneAlpha", "OneDataHub", "Audit-Q v1/v2", "OneGRC", "Certificate Validation",
-    "Compas", "Independent consulting",
+    "Telunjuk.com", "Independent consulting",
   ]);
   const cats = await page.$$eval("#cards .pcard", (els) => els.map((e) => e.dataset.cat));
   assert.deepEqual(cats.filter((c) => c === "nexora").length, 6);
@@ -117,30 +111,57 @@ test("retired or unreleased products are gone from the page", () => {
   }
 });
 
-test("statuses reflect December 2026", async () => {
-  assert.equal(await statusOf("SuperApp"), "Production, internal");
-  assert.equal(await onBars("SuperApp"), 5);
-
-  assert.equal(await statusOf("NexFinance"), "Production, client");
-  assert.equal(await card("NexFinance").locator(".t-head").count(), 0, "NexFinance shows one edition only");
-  assert.equal(await onBars("NexFinance"), 5);
-
-  assert.equal(await statusOf("Service Desk"), "Production");
-  assert.match(await card("Service Desk").locator(".c-desc").textContent(), /booking/);
-  assert.equal(await statusOf("Certificate Validation"), "Production, public");
-  assert.equal(await statusOf("NEXA"), "Production, rebuilding");
-  assert.equal(await statusOf("NexPOS"), "Live demo");
-  assert.match(await card("NexProject").locator(".c-desc").textContent(), /formerly NEXONE/);
+test("project descriptions say what each product does", async () => {
+  assert.match(await descOf("NexProject"), /formerly NEXONE/);
+  assert.match(await descOf("Service Desk"), /booking/);
+  assert.match(await descOf("SuperApp"), /One login/);
+  assert.match(await descOf("Certificate Validation"), /certificate number/);
+  const t = await descOf("Telunjuk.com");
+  assert.match(t, /renamed Compas/);
+  assert.match(t, /compas\.co\.id/);
+  assert.match(read("public/index.html"), /Telunjuk\.com \(now Compas\)/, "experience entry names the rename");
 });
 
 test("OneGRC is the multi-framework audit platform with BBS in production", async () => {
-  assert.equal(await statusOf("OneGRC"), "Production");
-  assert.equal(await card("OneGRC").locator(".t-head").count(), 0, "OneGRC no longer shows two tracks");
-  assert.equal(await onBars("OneGRC"), 5);
-  const desc = await card("OneGRC").locator(".c-desc").textContent();
+  const desc = await descOf("OneGRC");
   for (const s of ["multi-framework", "Behavior-Based Safety", "Bradley Curve", "ISO 27001"]) assert.ok(desc.includes(s), `desc missing ${s}`);
   const html = read("public/index.html");
   for (const s of ["Assessment engine", "13-site", "SuperApp stack (target)", "Tolan"]) assert.ok(!html.includes(s), `${s} still on the page`);
+});
+
+// ---------- About, AI lab and headline role ----------
+
+test("About facts fill the right-hand column on desktop", async () => {
+  const copy = await page.locator(".about-copy").boundingBox();
+  const facts = await page.locator(".facts").boundingBox();
+  assert.ok(facts.x > copy.x + copy.width - 1, "facts sit to the right of the copy");
+  assert.ok(facts.y < copy.y + copy.height / 2, "facts start alongside the copy, not under it");
+  assert.equal(await page.locator(".about-copy .facts").count(), 0);
+});
+
+test("About facts stack under the copy on mobile", async () => {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await p.goto(URL_UNDER_TEST, { waitUntil: "load" });
+  const copy = await p.locator(".about-copy").boundingBox();
+  const facts = await p.locator(".facts").boundingBox();
+  assert.ok(facts.y >= copy.y + copy.height - 1);
+  await p.close();
+});
+
+test("the AI lab names the AI Agent and explains its numbers", async () => {
+  const heads = await page.$$eval(".ai-list h3", (els) => els.map((e) => e.textContent.trim()));
+  assert.equal(heads[0], "AI Agent");
+  const html = read("public/index.html");
+  assert.ok(!/Agent Harness|core harness tests|tes inti harness/.test(html), "old harness wording remains");
+  const ev = await page.locator(".evidence").textContent();
+  assert.match(ev, /automated tests/);
+  assert.match(ev, /test questions/);
+});
+
+test("headline role reads Tech Lead, Product and Project Manager", async () => {
+  assert.match(await page.locator('[data-i18n="kick"]').textContent(), /^TECH LEAD, PRODUCT AND PROJECT MANAGER · JAKARTA/);
+  assert.match(await page.title(), /Tech Lead, Product & Project Manager/);
+  assert.doesNotMatch(read("public/index.html"), /SOFTWARE ARCHITECT\b|Software Architect\b/);
 });
 
 test("filters and counters match 14 projects", async () => {

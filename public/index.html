@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muhammad Imam Nurokhi | Tech Lead &amp; Software Architect, Jakarta</title>
+<title>Muhammad Imam Nurokhi | Tech Lead, Product &amp; Project Manager, Jakarta</title>
 <meta name="description" content="Tech Lead at Nexora Technology with 11+ years in software architecture, IT business analysis, enterprise platforms and governed AI-assisted engineering. Jakarta, Indonesia.">
 <meta name="author" content="Muhammad Imam Nurokhi">
 <link rel="canonical" href="https://mimamnurokhi.my.id/">
@@ -11,19 +11,19 @@
 <meta name="theme-color" content="#F5F3EC">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Muhammad Imam Nurokhi">
-<meta property="og:title" content="Muhammad Imam Nurokhi | Tech Lead &amp; Software Architect">
+<meta property="og:title" content="Muhammad Imam Nurokhi | Tech Lead, Product &amp; Project Manager">
 <meta property="og:description" content="Ideas into systems. Systems into impact. Tech Lead, software architecture, IT business analysis and governed AI-assisted engineering.">
 <meta property="og:url" content="https://mimamnurokhi.my.id/">
 <meta property="og:image" content="https://mimamnurokhi.my.id/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Muhammad Imam Nurokhi, Tech Lead &amp; Software Architect, open to remote roles">
+<meta property="og:image:alt" content="Muhammad Imam Nurokhi, Tech Lead, Product &amp; Project Manager, open to remote roles">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="id_ID">
 <meta property="profile:first_name" content="Muhammad Imam">
 <meta property="profile:last_name" content="Nurokhi">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Muhammad Imam Nurokhi | Tech Lead &amp; Software Architect">
+<meta name="twitter:title" content="Muhammad Imam Nurokhi | Tech Lead, Product &amp; Project Manager">
 <meta name="twitter:description" content="Tech Lead, software architecture, IT business analysis and governed AI-assisted engineering.">
 <meta name="twitter:image" content="https://mimamnurokhi.my.id/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23F5F3EC' stroke='%2314243D' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%2314243D'%3Ei.n%3C/text%3E%3C/svg%3E">
@@ -39,7 +39,7 @@
 {"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"NexProject (formerly NEXONE)","description":"Project and delivery platform. Production (internal). Role: Tech Lead with hands-on integration and authorization work."}},
 {"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"KMS","description":"Knowledge and document management (ISO 9001 clause 7.5). Production since October 2026."}},
 {"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Nexora SuperApp and SSO (OIDC)","description":"Single login and app gateway. Production (internal). Role: architect (SPEC-001)."}},
-{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"AI Agent Harness","description":"Governed AI engineering harness with isolated Git worktrees and owner approval. Live internal."}},
+{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"AI Agent","description":"Governed AI coding agents with isolated Git worktrees and owner approval. Live internal."}},
 {"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"OneAlpha","description":"Certification-body CRM and audit platform. Production, under modernisation."}}
 ]}]}
 </script>
@@ -172,10 +172,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .about .h2{margin-bottom:clamp(36px,5vw,60px)}
 .about-copy p{color:var(--muted);font-size:1rem;line-height:1.85;max-width:60ch;margin:0 0 16px}
 .about-copy p strong{color:var(--ink);font-weight:700}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;border-top:1px solid var(--line);margin-top:30px}
-.facts div{padding:20px 14px 20px 0;border-bottom:1px solid var(--line)}
-.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
-.facts strong{display:block;font-weight:800;font-size:clamp(2rem,3.4vw,2.9rem);letter-spacing:-.06em;line-height:1}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);margin-top:6px}
+.facts div{padding:26px 14px 26px 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}
+.facts strong{display:block;font-weight:800;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-.06em;line-height:1}
 .facts span{display:block;color:var(--muted);font-size:.85rem;margin-top:6px;line-height:1.4}
 /* ===== work ===== */
 .work{background:var(--paper);padding:clamp(90px,11vw,140px) 0}
@@ -186,10 +187,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .filter[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
 .filter span{font:.62rem var(--mono);color:var(--accent);margin-left:6px}
 .count{color:var(--muted);white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);margin:0 0 22px}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:16px;height:6px;border-radius:2px;background:var(--c)}
-.legend i.wip{background:repeating-linear-gradient(135deg,var(--g2) 0 3px,transparent 3px 6px);outline:1px solid var(--g2)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcard{position:relative;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-height:330px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s,box-shadow .3s}
 .pcard{isolation:isolate}
@@ -204,24 +201,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .js .pcard.pre{opacity:0;transform:translateY(30px)}
 .pcard.show{transition:opacity .6s,transform .7s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
 .c-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px 24px 0;color:var(--muted)}
-.c-status{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:500}
-.c-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--g4))}
 .pcard h3{margin:34px 24px 10px;font-size:clamp(1.35rem,1.8vw,1.75rem);letter-spacing:-.06em;line-height:1.15}
 .c-open{all:unset;cursor:pointer}
 .c-open::after{content:"";position:absolute;inset:0;z-index:1}
 .c-open:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
 .c-desc{margin:0 24px;color:var(--muted);font-size:.86rem;line-height:1.7}
-.tracks{padding:18px 24px 4px;display:grid;gap:10px}
-.t-head{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;margin-bottom:5px}
-.t-head b{font-weight:700}
-.t-head span{color:var(--muted);text-align:right}
-.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.bars i{height:6px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
-.bars i::after{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .45s ease-out;transition-delay:calc(var(--n)*.1s)}
-.bars i:nth-child(1){--c:var(--g0);--n:0}.bars i:nth-child(2){--c:var(--g1);--n:1}.bars i:nth-child(3){--c:var(--g2);--n:2}.bars i:nth-child(4){--c:var(--g3);--n:3}.bars i:nth-child(5){--c:var(--g4);--n:4}.bars i:nth-child(6){--c:var(--g5);--n:5}
-.bars i.on::after{transform:scaleX(1)}
-.bars i.wip::after{transform:scaleX(1);background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px)}
-.js .pcard:not(.show) .bars i::after{transform:scaleX(0)}
 .c-role{display:none}
 .c-foot{margin-top:auto;padding:16px 24px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .c-foot span{color:var(--muted);font-size:.68rem}
@@ -243,7 +227,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 .detail p{color:var(--muted);line-height:1.8;margin:0 0 16px;font-size:.95rem}
 .d-label{display:block;font:.66rem var(--mono);letter-spacing:.07em;color:var(--accent);margin:22px 0 6px}
 .d-role{color:var(--ink)!important;font-weight:600}
-.d-tracks{display:grid;gap:10px}
 .d-foot{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;color:var(--muted)}
 
 /* ===== AI lab ===== */
@@ -325,8 +308,8 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   .hero-visual{align-items:flex-start}
   .halo{left:0}
   .ai-list,.xp-grid{grid-template-columns:1fr}
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .facts div:nth-child(odd){padding-left:0;border-left:0}
+  .about-grid{grid-template-columns:1fr}
+  .facts{margin-top:14px}
   .lane>div{position:static}
   .craft-grid{grid-template-columns:1fr;gap:20px}
   .craft-side{position:static}
@@ -367,7 +350,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .pcard.pre{opacity:1;transform:none}
-  .js .pcard:not(.show) .bars i.on::after,.js .pcard:not(.show) .bars i.wip::after{transform:scaleX(1)}
   .arch img{transform:none;height:100%}
 }
 </style>
@@ -416,9 +398,9 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div>
-      <p class="kicker"><span class="dot"></span><span data-i18n="kick">TECH LEAD &amp; SOFTWARE ARCHITECT · JAKARTA · OPEN TO REMOTE</span></p>
+      <p class="kicker"><span class="dot"></span><span data-i18n="kick">TECH LEAD, PRODUCT AND PROJECT MANAGER · JAKARTA · OPEN TO REMOTE</span></p>
       <h1 class="title" id="hero-title">
-        <span class="sr-only">Muhammad Imam Nurokhi, Tech Lead and Software Architect. </span>
+        <span class="sr-only">Muhammad Imam Nurokhi, Tech Lead, Product and Project Manager. </span>
         <span class="ln" aria-hidden="true"><span data-i18n="l1">Ideas into</span></span>
         <span class="ln" aria-hidden="true"><span class="outline" data-i18n="l2">systems.</span></span>
         <span class="ln" aria-hidden="true"><span data-i18n="l3">Systems into</span></span>
@@ -442,17 +424,19 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   <div class="wrap">
     <div class="num mono"><span data-i18n="a-num">01 / ABOUT ME</span><span class="star" aria-hidden="true">✳&#xFE0E;</span></div>
     <h2 class="h2 rv" id="about-h" data-i18n="a-h">Making complex things<br><em>feel simple.</em></h2>
-    <div class="about-copy rv">
-      <p data-i18n="ab1">I’ve spent <strong>11+ years</strong> building and modernising enterprise platforms for audit and certification, finance and ERP, e-commerce and digital media. My work sits where technical leadership, software architecture, IT business analysis and hands-on engineering meet.</p>
+    <div class="about-grid">
+      <div class="about-copy rv">
+        <p data-i18n="ab1">I’ve spent <strong>11+ years</strong> building and modernising enterprise platforms for audit and certification, finance and ERP, e-commerce and digital media. My work sits where technical leadership, software architecture, IT business analysis and hands-on engineering meet.</p>
         <p data-i18n="ab2">At Nexora Technology I lead a 4–5 person engineering team across 20+ internal and client applications: discovery, requirements, solution architecture, planning, risk and change control, PR review, UAT and release gates. I stay hands-on in Go, Java/Spring Boot, Node.js, React/Next.js and PostgreSQL.</p>
         <p data-i18n="ab3">I also build AI-assisted engineering workflows with guardrails: isolated Git worktrees, human approval before anything merges, and an audit trail for every action.</p>
-        <div class="facts">
-          <div><strong>11+</strong><span data-i18n="f1">years in software engineering</span></div>
-          <div><strong>4–5</strong><span data-i18n="f2">engineers on the team I lead</span></div>
-          <div><strong>20+</strong><span data-i18n="f3">applications and workstreams in scope</span></div>
-          <div><strong>30+</strong><span data-i18n="f4">projects documented with role and status</span></div>
-        </div>
       </div>
+      <div class="facts rv">
+        <div><strong>11+</strong><span data-i18n="f1">years in software engineering</span></div>
+        <div><strong>4–5</strong><span data-i18n="f2">engineers on the team I lead</span></div>
+        <div><strong>20+</strong><span data-i18n="f3">applications and workstreams in scope</span></div>
+        <div><strong>30+</strong><span data-i18n="f4">projects documented with role and status</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -462,7 +446,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     <div class="num mono"><span data-i18n="w-num">02 / SELECTED WORK</span></div>
     <div class="head-row">
       <h2 class="h2 rv" id="work-h" data-i18n="w-h">Proof in<br><em>the building.</em></h2>
-      <p class="intro rv" data-i18n="w-intro">Platforms I lead, each labelled by the last release gate it has actually passed. Tap a card for my role, the stack and what the team delivered.</p>
+      <p class="intro rv" data-i18n="w-intro">Platforms I have led and built. Tap a card to see what it does, my role and the stack.</p>
     </div>
     <div class="controls">
       <div class="filters" role="group" aria-label="Filter projects">
@@ -473,139 +457,116 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
       </div>
       <span class="count mono" id="count" aria-live="polite">SHOWING 14 PROJECTS</span>
     </div>
-    <div class="legend mono" aria-hidden="true">
-      <span><i style="--c:var(--g0)"></i><span data-i18n="g0">Spec</span></span>
-      <span><i style="--c:var(--g1)"></i><span data-i18n="g1">Development</span></span>
-      <span><i style="--c:var(--g2)"></i><span data-i18n="g2">Staging</span></span>
-      <span><i style="--c:var(--g3)"></i>UAT</span>
-      <span><i style="--c:var(--g4)"></i><span data-i18n="g4">Production</span></span>
-      <span><i style="--c:var(--g5)"></i><span data-i18n="g5">Accepted</span></span>
-      <span><i class="wip"></i><span data-i18n="wip">In progress</span></span>
-    </div>
 
     <div class="cards" id="cards">
       <article class="pcard" data-cat="nexora">
-        <div class="c-top mono"><span>NEXORA</span><span class="c-status" data-i18n="s-prod-int">Production, internal</span></div>
+        <div class="c-top mono"><span>NEXORA</span></div>
         <h3><button type="button" class="c-open">NexProject</button></h3>
-        <p class="c-desc" data-i18n="nx1">The project and delivery platform the team runs on (formerly NEXONE), with Slack integration, access control and two-way task sync with the Service Desk. It is also the base for client editions.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="nx1">Where the team plans and tracks its work: projects, tasks and timelines in one place, connected to Slack, with role-based access and tasks kept in sync both ways with the Service Desk. It was formerly NEXONE and is now also the base for client editions.</p>
         <p class="c-role" data-i18n="nx1r">Tech Lead, hands-on in authorization and integrations, including NEXONE-PCI.</p>
         <div class="c-foot mono"><span>Go · Gin · GORM · PostgreSQL · React · TypeScript</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="nexora">
-        <div class="c-top mono"><span>NEXORA</span><span class="c-status" data-i18n="s-kms">Production since Oct 2026</span></div>
+        <div class="c-top mono"><span>NEXORA</span></div>
         <h3><button type="button" class="c-open">KMS</button></h3>
-        <p class="c-desc" data-i18n="nx2">Knowledge and document control for ISO 9001 clause 7.5: five-dimension access rules, an approval pipeline, watermarking and a full audit trail.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="nx2">One controlled home for company documents and know-how. Every file has clear rules on who may see it, is approved before it is published, carries a watermark and keeps a full history, as ISO 9001 document control (clause 7.5) requires.</p>
         <p class="c-role" data-i18n="nx2r">Tech Lead. Took it to production, ran Phase 1 rollout with HR, Legal and Marketing, and governed enhancement releases.</p>
         <div class="c-foot mono"><span>NestJS · PostgreSQL · Redis · Next.js · shadcn/ui</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="nexora">
-        <div class="c-top mono"><span>NEXORA</span><span class="c-status" data-i18n="s-prod-int">Production, internal</span></div>
+        <div class="c-top mono"><span>NEXORA</span></div>
         <h3><button type="button" class="c-open">SuperApp &amp; SSO</button></h3>
-        <p class="c-desc" data-i18n="nx4">One login, a task aggregator and a launcher for the group’s apps. I wrote SPEC-001: a repository per app, an OIDC identity hub (Auth Code + PKCE), fail-closed RBAC and one CI/CD standard.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="nx4">One login for all of the group’s apps. Staff sign in once, see their pending tasks from every app on one screen and open any app from there. It follows SPEC-001, the standard I wrote: OIDC sign-in, access that is denied unless a role allows it, and one CI/CD pipeline for every app.</p>
         <p class="c-role" data-i18n="nx4r">Architect and Tech Lead. Live in production for internal users; further apps join the single sign-on one at a time.</p>
         <div class="c-foot mono"><span>Next.js · Auth.js · NestJS · PostgreSQL · Redis</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="nexora">
-        <div class="c-top mono"><span>NEXORA</span><span class="c-status" data-i18n="s-nfp">Production, client</span></div>
+        <div class="c-top mono"><span>NEXORA</span></div>
         <h3><button type="button" class="c-open">NexFinance</button></h3>
-        <p class="c-desc" data-i18n="nx5">Multi-tenant finance SaaS for schools and foundations: tuition billing, payroll, two-step approvals, purchase-to-receipt, ISAK 335 reporting and fixed assets.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="nx5">Finance for schools and foundations, with each institution’s data kept separate. It covers tuition billing, payroll, purchasing from request to receipt, two-step approvals, fixed assets and ISAK 335 non-profit financial reports.</p>
         <p class="c-role" data-i18n="nx5r">Tech Lead and business analyst. Took the multi-tenant edition from kickoff and migration mapping through UAT and user training to a live client, and still commit code and fix deploy pipelines.</p>
         <div class="c-foot mono"><span>Node.js · Express · PostgreSQL · Redis · Next.js</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="nexora">
-        <div class="c-top mono"><span>NEXORA</span><span class="c-status" data-i18n="s-nexa">Production, rebuilding</span></div>
+        <div class="c-top mono"><span>NEXORA</span></div>
         <h3><button type="button" class="c-open">NEXA</button></h3>
-        <p class="c-desc" data-i18n="nx7">Asset and inventory management: an asset register with QR tags, movements, maps and reports, plus products, warehouses, purchase orders, stock counts, returns and transfers.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="nx7">Keeps track of what a company owns and stocks. Each asset has a QR tag, so its location, movements and history are one scan away. The inventory side covers products, warehouses, purchase orders, stock counts, returns and transfers.</p>
         <p class="c-role" data-i18n="nx7r">Tech Lead. Leading its rebuild on the shared Nexora stack, with a data migration that keeps every ID, so printed QR codes and existing logins keep working.</p>
         <div class="c-foot mono"><span>NestJS · TypeORM · PostgreSQL · Next.js · Auth.js</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
-      <article class="pcard" data-cat="nexora" style="--c:var(--g3)">
-        <div class="c-top mono"><span>NEXORA</span><span class="c-status" data-i18n="s-demo">Live demo</span></div>
+      <article class="pcard" data-cat="nexora">
+        <div class="c-top mono"><span>NEXORA</span></div>
         <h3><button type="button" class="c-open">NexPOS</button></h3>
-        <p class="c-desc" data-i18n="nx8">Point of sale for food and beverage outlets: menus and recipes, purchasing, daily production, the cashier screen, end-of-day closing, expenses and owner reports, across tenants and outlets.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Demo"><i class="on"></i><i class="on"></i><i class="on"></i><i class="wip"></i><i></i><i></i></div></div>
+        <p class="c-desc" data-i18n="nx8">Point of sale for food and beverage businesses, from kitchen to report: menus and recipes, purchasing, daily production, the cashier screen, end-of-day closing, expenses and owner reports, for several outlets under one account.</p>
         <p class="c-role" data-i18n="nx8r">Tech Lead. Brought the rebuild onto the unified Nexora demo, with end-to-end tests and a scripted, narrated walkthrough.</p>
         <div class="c-foot mono"><span>Next.js · Auth.js · PostgreSQL · Playwright</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
-        <div class="c-top mono"><span>CBQA GLOBAL</span><span class="c-status" data-i18n="s-prod">Production</span></div>
+        <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">Service Desk</button></h3>
-        <p class="c-desc" data-i18n="cb5">A service desk for IT and general affairs: requests with SLAs and delegated approvals, room and vehicle booking, department tasks, agent performance reports and Excel exports. A Nexora edition runs on the same code.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="cb5">One place where staff ask IT and general affairs for help. Requests have SLA targets and approvals that can be delegated; staff can also handle room and vehicle booking and department tasks, and managers get agent performance reports with Excel export. A Nexora edition runs on the same code.</p>
         <p class="c-role" data-i18n="cb5r">Tech Lead. Took it live in November 2026 and shipped v2.1 and v2.2 within four weeks, each behind a reviewed release gate.</p>
         <div class="c-foot mono"><span>TypeScript · Next.js · PostgreSQL · Playwright</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
-        <div class="c-top mono"><span>CBQA GLOBAL</span><span class="c-status" data-i18n="s-oa">Production, modernising</span></div>
+        <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">OneAlpha</button></h3>
-        <p class="c-desc" data-i18n="cb1">The certification body’s system of record, from lead to proposal, project, audit and certificate.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="cb1">The certification body’s core system. It follows each client from first enquiry to proposal, project, audit and the certificate issued at the end, so sales, auditors and management all work from one record.</p>
         <p class="c-role" data-i18n="cb1r">Principal engineer and architect for the modernisation: per-standard certificate issuance, integrated audit reports, approval guards, auditor man-days, an HRIS module and an end-to-end QA harness.</p>
         <div class="c-foot mono"><span>React · MUI · Keycloak · Java 21 · Spring Boot · PostGIS</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
-        <div class="c-top mono"><span>CBQA GLOBAL</span><span class="c-status" data-i18n="s-prod">Production</span></div>
+        <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">OneDataHub</button></h3>
-        <p class="c-desc" data-i18n="cb2">Master data and auditor competency: qualifications, standards and EA codes that decide who can be assigned to an audit.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="cb2">The master list of auditors and what they are qualified for: certifications, standards and industry (EA) codes. It decides who can be assigned to an audit, so every audit gets a qualified auditor.</p>
         <p class="c-role" data-i18n="cb2r">Architecture and integration, including Keycloak SSO and competency rules.</p>
         <div class="c-foot mono"><span>React · Ant Design · Keycloak · Spring Boot</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
-        <div class="c-top mono"><span>CBQA GLOBAL</span><span class="c-status" data-i18n="s-aq">Legacy, in production</span></div>
+        <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">Audit-Q v1/v2</button></h3>
-        <p class="c-desc" data-i18n="cb3">The earlier audit application, with a documented migration path to OneAlpha.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="cb3">The previous audit application. It stays in use while the work moves to OneAlpha along a documented migration path.</p>
         <p class="c-role" data-i18n="cb3r">Direct engineering. Documented its lineage and the migration plan, and set up pull-based CD with automatic rollback for the dev environment.</p>
         <div class="c-foot mono"><span>Laravel · PHP 8 · MariaDB · Docker · systemd</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
-        <div class="c-top mono"><span>CBQA GLOBAL</span><span class="c-status" data-i18n="s-prod">Production</span></div>
+        <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">OneGRC</button></h3>
-        <p class="c-desc" data-i18n="cb4">A multi-framework GRC audit platform. Behavior-Based Safety is live: multi-site audits per client, site scores that count only once QA finalises them, Bradley Curve maturity and a 10-element spider chart. ISO 27001, ISO 14064, SMK3, SOC and other frameworks are next on the same engine.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="cb4">A multi-framework audit platform for governance, risk and compliance (GRC). Its first framework, Behavior-Based Safety, is live: clients audit many sites, a site’s score counts only after QA finalises it, and results show as a Bradley Curve maturity level and a 10-element spider chart. ISO 27001, ISO 14064, SMK3, SOC and more will run on the same engine.</p>
         <p class="c-role" data-i18n="cb4r">Business analysis and architecture: the scoring and maturity rules, the QA finalisation flow, and a framework engine that further standards plug into.</p>
         <div class="c-foot mono"><span>Multi-framework engine · Multi-site audits · Dashboards</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
-        <div class="c-top mono"><span>CBQA GLOBAL</span><span class="c-status" data-i18n="s-pub">Production, public</span></div>
+        <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">Certificate Validation</button></h3>
-        <p class="c-desc" data-i18n="cb6">Public certificate verification: anyone can look up a certificate number to confirm it is genuine and active, with its scheme, scope and the holder’s other certified systems.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Production"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="cb6">A public page where anyone can enter a certificate number and see at once whether it is genuine and still active, with its scheme, scope and the holder’s other certified systems.</p>
         <p class="c-role" data-i18n="cb6r">Tech Lead. Keeps the public record in line with what the certification body issues, and the portal monitored for uptime and TLS.</p>
         <div class="c-foot mono"><span>Public web portal · Certificate registry</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="earlier">
-        <div class="c-top mono"><span>TELUNJUK.COM</span><span class="c-status" data-i18n="s-done">Shipped, 2019–2021</span></div>
-        <h3><button type="button" class="c-open">Compas</button></h3>
-        <p class="c-desc" data-i18n="e1">E-commerce market intelligence with automated price tracking: crawling, reporting, SEO and data processing at scale.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Shipped"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="c-top mono"><span>2015 – 2021</span></div>
+        <h3><button type="button" class="c-open">Telunjuk.com</button></h3>
+        <p class="c-desc" data-i18n="e1">E-commerce market intelligence: it tracked product prices across online marketplaces automatically and turned the data into reports, with crawling, SEO and data processing at scale. The product was later renamed Compas (compas.co.id).</p>
         <p class="c-role" data-i18n="e1r">Product Development Team Lead.</p>
         <div class="c-foot mono"><span>PHP · MySQL · Elasticsearch · SOLR · Redis</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="earlier">
-        <div class="c-top mono"><span data-i18n="e2o">SINCE 2019</span><span class="c-status" data-i18n="s-ship">Shipped</span></div>
+        <div class="c-top mono"><span data-i18n="e2o">SINCE 2019</span></div>
         <h3><button type="button" class="c-open" data-i18n="e2h">Independent consulting</button></h3>
-        <p class="c-desc" data-i18n="e2">Websites, corporate portals and digital sales tools for clients including PT PLN Energi Gas and Beli Royal Enfield, plus custom Odoo 18 modules for an insurance brokerage.</p>
-        <div class="tracks"><div class="bars" role="img" aria-label="Shipped"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <p class="c-desc" data-i18n="e2">Websites, company portals and digital sales tools for clients such as PT PLN Energi Gas and Beli Royal Enfield, plus custom Odoo 18 modules for an insurance broker.</p>
         <p class="c-role" data-i18n="e2r">Independent consultant, part-time alongside full-time roles.</p>
         <div class="c-foot mono"><span>Next.js · PHP · Odoo 18 (Python)</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
@@ -623,7 +584,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
       <p class="intro rv" data-i18n="ai-intro">I don’t train models. I build the controls that let a team use coding agents safely: scoped permissions, isolated workspaces, human approval and a log of every action.</p>
     </div>
     <ul class="ai-list rv">
-        <li><header><h3>Agent Harness &amp; AI-Workspace</h3><span class="pill" style="--c:var(--g4)" data-i18n="live">LIVE, INTERNAL</span></header>
+        <li><header><h3>AI Agent</h3><span class="pill" style="--c:var(--g4)" data-i18n="live">LIVE, INTERNAL</span></header>
           <p data-i18n="ai1">Role-bound agents (lead, implementer, reviewer, security, QA) each get one Git worktree per task. They can commit but never push; pull requests to staging or main need my approval, from a Telegram bot with role-based access.</p></li>
         <li><header><h3>AskNexAI</h3><span class="pill" style="--c:var(--g4)" data-i18n="live">LIVE, INTERNAL</span></header>
           <p data-i18n="ai2">Read-only product Q&amp;A for non-technical staff, answered from a curated, secret-scanned knowledge base with provider failover.</p></li>
@@ -633,8 +594,8 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
           <p data-i18n="ai5">A rule-grounded widget inside prototypes that answers with citations and captures sign-off, piloted with 10 stakeholder reviewers.</p></li>
     </ul>
     <div class="evidence">
-      <div class="rv"><strong>366</strong><span data-i18n="ev3">core harness tests passing at the 19 Sep snapshot</span></div>
-      <div class="rv"><strong>63% → 100%</strong><span data-i18n="ev4">answer coverage for the Academy assistant on its evaluation set</span></div>
+      <div class="rv"><strong>366</strong><span data-i18n="ev3">automated tests that check the AI Agent’s safety rules (separate workspaces, no push, approval before merge); all passed at the 19 Sep check</span></div>
+      <div class="rv"><strong>100%</strong><span data-i18n="ev4">of test questions the Academy learning assistant can answer correctly, up from 63% in its first evaluation</span></div>
     </div>
   </div>
 </section>
@@ -655,7 +616,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
         <li class="rv"><time class="mono" datetime="2021-05" data-i18n="j4t">MAY – OCT 2021</time><h3>Back End Engineer</h3><p class="co">Asumsi</p>
           <p data-i18n="j4">Improved backend APIs and data services for a digital media platform.</p></li>
         <li class="rv"><time class="mono" datetime="2019-07" data-i18n="j5t">JUL 2019 – FEB 2021</time><h3>Product Development Team Lead</h3><p class="co">Telunjuk.com</p>
-          <p data-i18n="j5">Led engineering for Compas, the market intelligence and price-tracking platform.</p></li>
+          <p data-i18n="j5">Led engineering for Telunjuk.com (now Compas), the e-commerce market-intelligence and price-tracking platform.</p></li>
         <li class="rv"><time class="mono" datetime="2015-12" data-i18n="j6t">DEC 2015 – JUL 2019</time><h3>Product Engineer</h3><p class="co">Telunjuk.com</p>
           <p data-i18n="j6">CMS, web crawlers, scheduled jobs, search and caching with PHP, MySQL, Elasticsearch, SOLR and Redis.</p></li>
         <li class="rv"><time class="mono" datetime="2015-08" data-i18n="j7t">AUG – NOV 2015</time><h3>Web Developer</h3><p class="co">BilineDev</p>
@@ -723,9 +684,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   <div class="d-in">
     <div class="d-head mono"><span id="d-org">PROJECT</span><button type="button" class="close" id="d-close" aria-label="Close project details">✕</button></div>
     <h2 id="d-title">Project</h2>
-    <span class="d-label" data-i18n="d-status">STATUS</span>
-    <div id="d-status"></div>
-    <div class="d-tracks" id="d-tracks"></div>
     <span class="d-label" data-i18n="d-what">WHAT IT IS</span>
     <p id="d-desc"></p>
     <span class="d-label" data-i18n="d-role">MY ROLE</span>
@@ -747,44 +705,41 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   /* ---------- translations ---------- */
   var ID={
     skip:"Lewati ke konten", brandsub:"TECH LEAD / ARSITEKTUR", n1:"Tentang", n3:"Karya", n4:"Lab AI", n5:"Pengalaman", n6:"Toolkit", n7:"Kontak", talk:"HUBUNGI SAYA",
-    kick:"TECH LEAD &amp; SOFTWARE ARCHITECT · JAKARTA · TERBUKA UNTUK REMOTE", l1:"Dari ide", l2:"ke sistem.", l3:"Dari sistem", l4:"ke dampak<i>.</i>",
+    kick:"TECH LEAD, PRODUCT DAN PROJECT MANAGER · JAKARTA · TERBUKA UNTUK REMOTE", l1:"Dari ide", l2:"ke sistem.", l3:"Dari sistem", l4:"ke dampak<i>.</i>",
     sub:"Saya <strong>Muhammad Imam Nurokhi</strong>, Tech Lead di Nexora Technology. Saya memimpin tim engineering, merancang sistem yang mereka rilis, dan hanya menyebutnya produksi kalau memang sudah produksi.",
     "a-num":"01 / TENTANG SAYA", "a-h":"Membuat hal rumit<br><em>terasa sederhana.</em>",
     ab1:"Selama <strong>11+ tahun</strong> saya membangun dan memodernisasi platform enterprise untuk audit dan sertifikasi, keuangan dan ERP, e-commerce, serta media digital. Pekerjaan saya ada di titik temu technical leadership, software architecture, IT business analysis, dan engineering hands-on.",
     ab2:"Di Nexora Technology saya memimpin tim engineering 4–5 orang untuk 20+ aplikasi internal dan klien: discovery, requirement, solution architecture, perencanaan, kontrol risiko dan perubahan, review PR, UAT, dan release gate. Saya tetap hands-on di Go, Java/Spring Boot, Node.js, React/Next.js, dan PostgreSQL.",
     ab3:"Saya juga membangun workflow engineering berbantuan AI dengan pengaman: Git worktree terisolasi, persetujuan manusia sebelum apa pun di-merge, dan audit trail untuk setiap aksi.",
     f1:"tahun di software engineering", f2:"engineer di tim yang saya pimpin", f3:"aplikasi dan workstream dalam cakupan", f4:"proyek terdokumentasi dengan peran dan status",
-    g0:"Spesifikasi", g1:"Development", g2:"Staging", g4:"Produksi", g5:"Diterima",
-    "w-num":"02 / KARYA PILIHAN", "w-h":"Bukti lewat<br><em>karya nyata.</em>", "w-intro":"Platform yang saya pimpin, masing-masing diberi label sesuai gerbang rilis terakhir yang benar-benar sudah dilewati. Ketuk kartu untuk melihat peran saya, stack, dan apa yang dikerjakan tim.",
-    fa:"Semua", fe:"Karya sebelumnya", wip:"Sedang berjalan",
-    "s-prod-int":"Produksi, internal", "s-kms":"Produksi sejak Okt 2026", "s-prod":"Produksi", "s-nfp":"Produksi, klien", "s-nexa":"Produksi, dibangun ulang", "s-demo":"Demo live", "s-pub":"Produksi, publik", "s-oa":"Produksi, dimodernisasi", "s-aq":"Legacy, di produksi",
-    "s-done":"Rilis, 2019–2021", "s-ship":"Sudah rilis",
-    nx1:"Platform project dan delivery yang dipakai tim sehari-hari (sebelumnya NEXONE), dengan integrasi Slack, kontrol akses, dan sinkronisasi task dua arah dengan Service Desk. Juga menjadi dasar edisi untuk klien.",
+    "w-num":"02 / KARYA PILIHAN", "w-h":"Bukti lewat<br><em>karya nyata.</em>", "w-intro":"Platform yang saya pimpin dan bangun. Ketuk kartu untuk melihat fungsinya, peran saya, dan stack-nya.",
+    fa:"Semua", fe:"Karya sebelumnya",
+    nx1:"Tempat tim merencanakan dan memantau pekerjaannya: proyek, task, dan timeline dalam satu tempat, terhubung ke Slack, dengan akses berbasis peran dan task yang tersinkron dua arah dengan Service Desk. Dulu bernama NEXONE, dan kini juga menjadi dasar edisi untuk klien.",
     nx1r:"Tech Lead, hands-on di authorization dan integrasi, termasuk NEXONE-PCI.",
-    nx2:"Kontrol dokumen dan pengetahuan untuk ISO 9001 klausul 7.5: aturan akses lima dimensi, pipeline approval, watermark, dan audit trail lengkap.",
+    nx2:"Satu tempat terkontrol untuk dokumen dan pengetahuan perusahaan. Setiap file punya aturan jelas siapa yang boleh melihatnya, disetujui sebelum terbit, diberi watermark, dan menyimpan riwayat lengkap, sesuai kontrol dokumen ISO 9001 (klausul 7.5).",
     nx2r:"Tech Lead. Membawanya ke produksi, menjalankan rollout Fase 1 bersama HR, Legal, dan Marketing, serta mengawal rilis enhancement.",
-    nx4:"Satu login, agregator task, dan launcher untuk aplikasi grup. Saya menulis SPEC-001: repository per aplikasi, identity hub OIDC (Auth Code + PKCE), RBAC fail-closed, dan satu standar CI/CD.",
+    nx4:"Satu login untuk semua aplikasi grup. Staf cukup masuk sekali, melihat task yang menunggu dari setiap aplikasi di satu layar, dan membuka aplikasi apa pun dari sana. Mengikuti SPEC-001, standar yang saya tulis: login OIDC, akses yang ditolak kecuali diizinkan perannya, dan satu pipeline CI/CD untuk semua aplikasi.",
     nx4r:"Arsitek dan Tech Lead. Sudah live di produksi untuk pengguna internal; aplikasi lain bergabung ke single sign-on satu per satu.",
-    nx5:"SaaS keuangan multi-tenant untuk sekolah dan yayasan: tagihan SPP, payroll, approval dua tahap, purchase sampai penerimaan, laporan ISAK 335, dan aset tetap.",
+    nx5:"Sistem keuangan untuk sekolah dan yayasan, dengan data setiap lembaga terpisah. Mencakup tagihan SPP, payroll, pembelian dari permintaan sampai penerimaan barang, approval dua tahap, aset tetap, dan laporan keuangan nirlaba ISAK 335.",
     nx5r:"Tech Lead dan business analyst. Membawa edisi multi-tenant dari kickoff dan pemetaan migrasi, lewat UAT dan pelatihan pengguna, hingga dipakai klien, dan masih commit kode serta membenahi pipeline deploy.",
-    nx7:"Manajemen aset dan inventori: register aset dengan tag QR, mutasi, peta, dan laporan, plus produk, gudang, purchase order, stock opname, retur, dan transfer.",
+    nx7:"Mencatat apa yang dimiliki dan disimpan perusahaan. Setiap aset punya tag QR, jadi lokasi, perpindahan, dan riwayatnya cukup dilihat dengan sekali scan. Sisi inventorinya mencakup produk, gudang, purchase order, stock opname, retur, dan transfer.",
     nx7r:"Tech Lead. Memimpin pembangunan ulangnya di stack Nexora bersama, dengan migrasi data yang mempertahankan setiap ID, sehingga QR code yang sudah dicetak dan login lama tetap berlaku.",
-    nx8:"Point of sale untuk outlet makanan dan minuman: menu dan resep, pembelian, produksi harian, layar kasir, tutup hari, biaya operasional, dan laporan pemilik, lintas tenant dan outlet.",
+    nx8:"Point of sale untuk bisnis makanan dan minuman, dari dapur sampai laporan: menu dan resep, pembelian, produksi harian, layar kasir, tutup hari, biaya operasional, dan laporan pemilik, untuk banyak outlet dalam satu akun.",
     nx8r:"Tech Lead. Membawa versi barunya ke demo terpadu Nexora, lengkap dengan tes end-to-end dan walkthrough bernarasi yang direkam otomatis.",
-    cb5:"Service desk untuk IT dan general affair: permintaan dengan SLA dan approval yang bisa didelegasikan, booking ruangan dan kendaraan, tugas departemen, laporan performa agen, dan ekspor Excel. Edisi Nexora berjalan di kode yang sama.",
+    cb5:"Satu tempat bagi staf untuk meminta bantuan IT dan general affair. Setiap permintaan punya target SLA dan approval yang bisa didelegasikan; staf juga bisa booking ruangan dan kendaraan serta mengelola tugas departemen, dan manajer mendapat laporan performa agen yang bisa diekspor ke Excel. Edisi Nexora berjalan di kode yang sama.",
     cb5r:"Tech Lead. Membawanya live pada November 2026 dan merilis v2.1 serta v2.2 dalam empat minggu, masing-masing melalui release gate yang direview.",
-    cb6:"Verifikasi sertifikat publik: siapa pun bisa mencari nomor sertifikat untuk memastikan keaslian dan status aktifnya, lengkap dengan skema, ruang lingkup, dan sistem tersertifikasi lain milik pemegangnya.",
+    cb6:"Halaman publik tempat siapa pun bisa memasukkan nomor sertifikat dan langsung tahu apakah sertifikat itu asli dan masih aktif, lengkap dengan skema, ruang lingkup, dan sistem tersertifikasi lain milik pemegangnya.",
     cb6r:"Tech Lead. Menjaga catatan publik selaras dengan sertifikat yang diterbitkan lembaga sertifikasi, dan portalnya dipantau untuk uptime dan TLS.",
-    cb1:"System of record lembaga sertifikasi, dari lead ke proposal, proyek, audit, hingga sertifikat.",
+    cb1:"Sistem inti lembaga sertifikasi. Mengikuti setiap klien dari pertanyaan pertama ke proposal, proyek, audit, hingga sertifikat yang terbit di akhir, sehingga tim sales, auditor, dan manajemen bekerja dari satu catatan yang sama.",
     cb1r:"Engineer utama dan arsitek modernisasi: penerbitan sertifikat per standar, laporan audit terintegrasi, approval guard, man-days auditor, modul HRIS, dan harness QA end-to-end.",
-    cb2:"Master data dan kompetensi auditor: kualifikasi, standar, dan kode EA yang menentukan siapa yang boleh ditugaskan ke sebuah audit.",
+    cb2:"Daftar induk auditor dan kualifikasinya: sertifikasi, standar, dan kode industri (EA). Sistem ini menentukan siapa yang boleh ditugaskan ke sebuah audit, sehingga setiap audit ditangani auditor yang kompeten.",
     cb2r:"Arsitektur dan integrasi, termasuk SSO Keycloak dan aturan kompetensi.",
-    cb3:"Aplikasi audit generasi sebelumnya, dengan jalur migrasi ke OneAlpha yang terdokumentasi.",
+    cb3:"Aplikasi audit generasi sebelumnya. Masih dipakai selama pekerjaan dipindahkan ke OneAlpha melalui jalur migrasi yang terdokumentasi.",
     cb3r:"Engineering langsung. Mendokumentasikan riwayat dan rencana migrasinya, serta menyiapkan CD berbasis pull dengan rollback otomatis untuk environment dev.",
-    cb4:"Platform audit GRC multi-framework. Behavior-Based Safety sudah live: audit multi-lokasi per klien, skor lokasi yang baru dihitung setelah difinalisasi QA, tingkat kematangan Bradley Curve, dan spider chart 10 elemen. ISO 27001, ISO 14064, SMK3, SOC dan framework lain menyusul di mesin yang sama.",
+    cb4:"Platform audit multi-framework untuk governance, risk, dan compliance (GRC). Framework pertamanya, Behavior-Based Safety, sudah live: klien mengaudit banyak lokasi, skor sebuah lokasi baru dihitung setelah difinalisasi QA, dan hasilnya tampil sebagai tingkat kematangan Bradley Curve dan spider chart 10 elemen. ISO 27001, ISO 14064, SMK3, SOC, dan lainnya akan berjalan di mesin yang sama.",
     cb4r:"Business analysis dan arsitektur: aturan skor dan kematangan, alur finalisasi QA, serta mesin framework tempat standar berikutnya dipasang.",
-    e1:"Market intelligence e-commerce dengan pelacakan harga otomatis: crawling, pelaporan, SEO, dan pengolahan data skala besar.", e1r:"Product Development Team Lead.",
-    e2o:"SEJAK 2019", e2h:"Konsultan independen", e2:"Website, portal korporat, dan alat penjualan digital untuk klien seperti PT PLN Energi Gas dan Beli Royal Enfield, serta modul Odoo 18 kustom untuk perusahaan pialang asuransi.",
+    e1:"Market intelligence e-commerce: melacak harga produk di berbagai marketplace secara otomatis dan mengolahnya menjadi laporan, dengan crawling, SEO, dan pengolahan data skala besar. Produk ini kemudian berganti nama menjadi Compas (compas.co.id).", e1r:"Product Development Team Lead.",
+    e2o:"SEJAK 2019", e2h:"Konsultan independen", e2:"Website, portal perusahaan, dan alat penjualan digital untuk klien seperti PT PLN Energi Gas dan Beli Royal Enfield, serta modul Odoo 18 kustom untuk perusahaan pialang asuransi.",
     e2r:"Konsultan independen, paruh waktu di samping pekerjaan utama.",
     also:"<strong>Juga dipimpin sebagai Tech Lead</strong> (arsitektur, review, dan rilis; kode oleh tim): OneConnect, NexUMKM, NexWorkshop, e-memo NEXFLOW, ESG Score, asesmen portofolio TI sektor publik, ONETOOL, SaaS kuliner multi-tenant, dan NEXONE Warehouse.",
     "ai-num":"03 / ENGINEERING BERBANTUAN AI", "ai-h":"AI yang minta izin<br><em>sebelum merge.</em>",
@@ -794,14 +749,14 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     ai2:"Tanya-jawab produk read-only untuk staf non-teknis, dijawab dari knowledge base yang dikurasi dan sudah dipindai dari secret, dengan failover antar provider.",
     ai3:"Kirim rekaman meeting lewat Telegram, terima notulen berisi keputusan dan action item. Transkripsi berjalan lokal; meeting panjang dipotong dan bisa dilanjutkan. Unggahan yang sangat besar masih diverifikasi.",
     ai5:"Widget berbasis aturan di dalam prototipe yang menjawab dengan sitasi dan mencatat sign-off, diuji coba bersama 10 reviewer stakeholder.",
-    ev3:"tes inti harness lulus pada snapshot 19 Sep", ev4:"cakupan jawaban asisten Academy pada evaluation set-nya",
+    ev3:"tes otomatis yang memastikan aturan keamanan AI Agent (workspace terpisah, tanpa push, persetujuan sebelum merge) tetap berlaku; semuanya lulus pada pengecekan 19 Sep", ev4:"pertanyaan uji yang bisa dijawab dengan benar oleh asisten belajar Academy, naik dari 63% pada evaluasi pertamanya",
     "x-num":"04 / PENGALAMAN", "x-h":"Sebelas tahun,<br><em>sudah rilis.</em>",
     j1t:"DES 2025 – SEKARANG", j2t:"FEB 2024 – DES 2025", j3t:"NOV 2022 – FEB 2024", j4t:"MEI – OKT 2021", j5t:"JUL 2019 – FEB 2021", j6t:"DES 2015 – JUL 2019", j7t:"AGU – NOV 2015",
     j1:"Memimpin tim 4–5 orang (software, DevOps, QA) untuk 20+ aplikasi grup dan klien, dari kickoff sampai go-live. Menulis SPEC-001 dan standar development tim; menjalankan perencanaan, triase defect, dan review PR; melaporkan status dengan development, staging, UAT, dan produksi dipisahkan.",
     j2:"Mengembangkan dan memodernisasi aplikasi audit dan sertifikasi (Audit-Q v1/v2) dan memulai transisi ke OneAlpha. Bekerja dengan tim akreditasi, operasional, dan teknis untuk requirement, migrasi data, dan UAT.",
     j3:"Membangun website korporat dan CMS, serta aplikasi hybrid Android dan iOS dengan Ionic dan TypeScript.",
     j4:"Meningkatkan API backend dan layanan data untuk platform media digital.",
-    j5:"Memimpin engineering Compas, platform market intelligence dan pelacakan harga.",
+    j5:"Memimpin engineering Telunjuk.com (kini Compas), platform market intelligence e-commerce dan pelacakan harga.",
     j6:"CMS, web crawler, scheduled job, search, dan caching dengan PHP, MySQL, Elasticsearch, SOLR, dan Redis.",
     j7:"Aplikasi registrasi tamu, reservasi ruangan, dan manajemen task dengan CodeIgniter dan MySQL.",
     "lane-k":"JUN 2019 – SEKARANG", "lane-h":"Berjalan paralel", lane:"Konsultan TI independen, paruh waktu di samping peran di sebelah kiri.",
@@ -815,7 +770,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     avail:"Terbuka untuk peran Tech Lead / Arsitek remote · GMT+7 · zona APAC, AU/NZ dan overlap AS", "cv-dl":"Unduh CV",
     "c-num":"06 / HUBUNGI SAYA", "c-k":"MENCARI TECH LEAD ATAU ARSITEK?", "c-l1":"Mari buat", "c-l2":"lebih berarti.",
     back:"KEMBALI KE ATAS ↑",
-    "d-status":"STATUS", "d-what":"APA INI", "d-role":"PERAN SAYA", "d-foot":"KARYA PILIHAN / IMAM NUROKHI"
+    "d-what":"APA INI", "d-role":"PERAN SAYA", "d-foot":"KARYA PILIHAN / IMAM NUROKHI"
   };
   var EN={}, nodes=$$('[data-i18n]');
   nodes.forEach(function(n){var k=n.getAttribute('data-i18n'); if(!(k in EN)) EN[k]=n.innerHTML;});
@@ -906,8 +861,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     lastFocus=$('.c-open',card);
     $('#d-org').textContent=$('.c-top span',card).textContent;
     $('#d-title').textContent=$('.c-open',card).textContent;
-    var ds=$('#d-status'); ds.innerHTML='<span class="c-status mono">'+$('.c-status',card).innerHTML+'</span>'; ds.setAttribute('style',card.getAttribute('style')||'');
-    $('#d-tracks').innerHTML=$('.tracks',card).innerHTML;
     $('#d-desc').innerHTML=$('.c-desc',card).innerHTML;
     $('#d-role').innerHTML=$('.c-role',card).innerHTML;
     $('#d-stack').textContent=$('.c-foot span',card).textContent.replace(/ · /g,', ');
