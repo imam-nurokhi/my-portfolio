@@ -93,29 +93,57 @@ test("cards, bars and structured data do not mention staging", async () => {
 });
 
 const card = (title) => page.locator(".pcard", { has: page.locator(".c-open", { hasText: title }) });
-const track = (c, name) => c.locator(".tracks > div", { has: page.locator(`.t-head b`, { hasText: name }) });
+const statusOf = async (title) => (await card(title).locator(".c-status").textContent()).trim();
+const onBars = (title) => card(title).locator(".bars i.on").count();
 
-test("platform statuses reflect December 2026", async () => {
-  const np = card("NexProject");
-  assert.equal(await np.count(), 1, "NEXONE card should be renamed to NexProject");
-  assert.match(await np.locator(".c-desc").textContent(), /formerly NEXONE/);
-
-  const nf = card("NexFinance");
-  assert.equal((await nf.locator(".c-status").textContent()).trim(), "Client UAT");
-  assert.equal((await track(nf, "NexFinance").locator(".t-head span").textContent()).trim(), "Client UAT");
-  assert.equal((await track(nf, "Tenant edition").locator(".t-head span").textContent()).trim(), "In progress");
-
-  const mods = card("NexServe");
-  assert.equal((await track(mods, "NexServe").locator(".t-head span").textContent()).trim(), "Live since Nov 2026");
-  assert.equal(await track(mods, "NexServe").locator(".bars i.on").count(), 5);
-  assert.equal((await track(mods, "NexAcademy").locator(".t-head span").textContent()).trim(), "Internal testing");
-
-  const sa = card("SuperApp");
-  assert.equal((await sa.locator(".c-status").textContent()).trim(), "SSO rollout");
+test("Selected Work lists the agreed projects, grouped by company", async () => {
+  const titles = await page.$$eval("#cards .c-open", (els) => els.map((e) => e.textContent.trim()));
+  assert.deepEqual(titles, [
+    "NexProject", "KMS", "SuperApp & SSO", "NexFinance", "NEXA", "NexPOS",
+    "Service Desk", "OneAlpha", "OneDataHub", "Audit-Q v1/v2", "OneGRC", "Certificate Validation",
+    "Compas", "Independent consulting",
+  ]);
+  const cats = await page.$$eval("#cards .pcard", (els) => els.map((e) => e.dataset.cat));
+  assert.deepEqual(cats.filter((c) => c === "nexora").length, 6);
+  assert.deepEqual(cats.filter((c) => c === "cbqa").length, 6);
+  assert.equal(await card("Service Desk").getAttribute("data-cat"), "cbqa");
+  assert.equal(await card("Certificate Validation").getAttribute("data-cat"), "cbqa");
 });
 
-test("the 'also led' list uses the new Nex product names", async () => {
+test("retired or unreleased products are gone from the page", () => {
+  const html = read("public/index.html");
+  for (const name of ["SUPPORT / Resolv", "Resolv", "NexServe", "NexAcademy", "NexAccred", "Tenant edition"]) {
+    assert.ok(!html.includes(name), `${name} is still on the page`);
+  }
+});
+
+test("statuses reflect December 2026", async () => {
+  assert.equal(await statusOf("SuperApp"), "Production, internal");
+  assert.equal(await onBars("SuperApp"), 5);
+
+  assert.equal(await statusOf("NexFinance"), "Production, client");
+  assert.equal(await card("NexFinance").locator(".t-head").count(), 0, "NexFinance shows one edition only");
+  assert.equal(await onBars("NexFinance"), 5);
+
+  assert.equal(await statusOf("Service Desk"), "Production");
+  assert.match(await card("Service Desk").locator(".c-desc").textContent(), /booking/);
+  assert.equal(await statusOf("Certificate Validation"), "Production, public");
+  assert.equal(await statusOf("NEXA"), "Production, rebuilding");
+  assert.equal(await statusOf("NexPOS"), "Live demo");
+  assert.match(await card("NexProject").locator(".c-desc").textContent(), /formerly NEXONE/);
+});
+
+test("filters and counters match 14 projects", async () => {
+  assert.equal((await page.locator('.filter[data-f="all"] span').nth(1).textContent()).trim(), "14");
+  assert.match(await page.locator("#count").textContent(), /SHOWING 14 PROJECTS/);
+  await page.click('.filter[data-f="nexora"]');
+  assert.equal(await page.locator(".pcard:not([hidden])").count(), 6);
+  await page.click('.filter[data-f="all"]');
+  assert.equal(await page.locator(".pcard:not([hidden])").count(), 14);
+});
+
+test("the 'also led' list does not repeat projects that have their own card", async () => {
   const also = await page.locator(".also").textContent();
-  for (const n of ["NexUMKM", "NexWorkshop", "NexPOS"]) assert.ok(also.includes(n), `missing ${n}`);
-  assert.doesNotMatch(also, /NEXONE SME/);
+  for (const n of ["NexUMKM", "NexWorkshop"]) assert.ok(also.includes(n), `missing ${n}`);
+  for (const n of ["NEXA", "NexPOS", "NEXONE SME"]) assert.ok(!also.includes(n), `${n} should not be in the list`);
 });

@@ -38,7 +38,7 @@ test("core sections are kept", async () => {
   for (const id of ["top", "about", "work", "ai", "experience", "toolkit", "contact"]) {
     assert.equal(await page.locator(`section#${id}`).count(), 1, `missing #${id}`);
   }
-  assert.equal(await page.locator(".pcard").count(), 12);
+  assert.equal(await page.locator(".pcard").count(), 14);
   assert.equal(await page.locator(".jobs > li").count(), 7);
   assert.equal(await page.locator(".skill").count(), 6);
   assert.equal(await page.locator('a[href^="mailto:mimamnuro@gmail.com"]').count() >= 1, true);
@@ -115,8 +115,8 @@ test("interactions work: language, filter, project dialog", async () => {
   assert.equal(await page.getAttribute("html", "lang"), "en");
 
   await page.click('.filter[data-f="cbqa"]');
-  assert.equal(await page.locator(".pcard:not([hidden])").count(), 4);
-  assert.match(await page.locator("#count").textContent(), /SHOWING 4 PROJECTS/);
+  assert.equal(await page.locator(".pcard:not([hidden])").count(), 6);
+  assert.match(await page.locator("#count").textContent(), /SHOWING 6 PROJECTS/);
   await page.click('.filter[data-f="all"]');
 
   await page.locator(".pcard .c-open").first().click();

@@ -10,7 +10,7 @@ provides the 404 page, so it deploys to Vercel as a normal Next.js project.
 ## Sections
 
 1. **About** – summary and key numbers
-2. **Selected work** – 12 projects, filterable, each labelled with its real release gate
+2. **Selected work** – 14 projects, filterable, each labelled with its real release gate
 3. **AI-assisted engineering** – governed agent tooling
 4. **Experience** – timeline, education, certifications, languages
 5. **Toolkit** – skills by area
