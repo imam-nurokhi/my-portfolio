@@ -34,7 +34,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://mimamnurokhi.my.id/#website","url":"https://mimamnurokhi.my.id/","name":"Muhammad Imam Nurokhi","inLanguage":["en","id"]},
 {"@type":"ProfilePage","@id":"https://mimamnurokhi.my.id/#profile","url":"https://mimamnurokhi.my.id/","isPartOf":{"@id":"https://mimamnurokhi.my.id/#website"},"dateModified":"2026-12-14","mainEntity":{"@id":"https://mimamnurokhi.my.id/#person"}},
-{"@type":"Person","@id":"https://mimamnurokhi.my.id/#person","name":"Muhammad Imam Nurokhi","alternateName":"Imam Nurokhi","jobTitle":"Tech Lead","worksFor":{"@type":"Organization","name":"Nexora Technology"},"address":{"@type":"PostalAddress","addressLocality":"Jakarta","addressCountry":"ID"},"email":"mailto:mimamnuro@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Indonesia"},"description":"Tech Lead focused on software architecture, IT business analysis, enterprise platforms and governed AI-assisted engineering automation.","knowsAbout":["Technical Leadership","Software Architecture","IT Business Analysis","AI-Assisted Engineering","Enterprise Application Development","Go","Java","Spring Boot","Node.js","React","Next.js","PostgreSQL","Multi-Tenant SaaS","OIDC","RBAC","Model Context Protocol"],"sameAs":["https://id.linkedin.com/in/muhammad-imam-nurokhi","https://github.com/imam-nurokhi"]},
+{"@type":"Person","@id":"https://mimamnurokhi.my.id/#person","name":"Muhammad Imam Nurokhi","image":"https://mimamnurokhi.my.id/img/hero-ideas-1080.webp","alternateName":"Imam Nurokhi","jobTitle":"Tech Lead","worksFor":{"@type":"Organization","name":"Nexora Technology"},"address":{"@type":"PostalAddress","addressLocality":"Jakarta","addressCountry":"ID"},"email":"mailto:mimamnuro@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Indonesia"},"description":"Tech Lead focused on software architecture, IT business analysis, enterprise platforms and governed AI-assisted engineering automation.","knowsAbout":["Technical Leadership","Software Architecture","IT Business Analysis","AI-Assisted Engineering","Enterprise Application Development","Go","Java","Spring Boot","Node.js","React","Next.js","PostgreSQL","Multi-Tenant SaaS","OIDC","RBAC","Model Context Protocol"],"sameAs":["https://id.linkedin.com/in/muhammad-imam-nurokhi","https://github.com/imam-nurokhi"]},
 {"@type":"ItemList","name":"Selected projects","itemListElement":[
 {"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"NexProject (formerly NEXONE)","description":"Project and delivery platform. Production (internal). Role: Tech Lead with hands-on integration and authorization work."}},
 {"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"KMS","description":"Knowledge and document management (ISO 9001 clause 7.5). Production since October 2026."}},
@@ -177,6 +177,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .facts div{padding:26px 14px 26px 0;border-bottom:1px solid var(--line)}
 .facts div:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}
 .facts strong{display:block;font-weight:800;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-.06em;line-height:1}
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin-top:clamp(56px,8vw,100px)}
+.moments figure{margin:0}
+.moments img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 40px rgba(12,24,48,.08);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.moments figure:hover img{transform:translateY(-6px)}
+.moments figcaption{color:var(--muted);margin-top:12px}
 .facts span{display:block;color:var(--muted);font-size:.85rem;margin-top:6px;line-height:1.4}
 /* ===== work ===== */
 .work{background:var(--paper);padding:clamp(90px,11vw,140px) 0}
@@ -319,6 +324,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   .craft-side{position:static}
 }
 @media (max-width:640px){
+  .moments{grid-template-columns:repeat(2,minmax(0,1fr))}
   :root{--head:68px}
   .wrap{width:calc(100% - 36px)}
   .top{padding:0 18px}
@@ -355,6 +361,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .pcard.pre{opacity:1;transform:none}
   .arch img{transform:none;height:100%}
+  .moments figure:hover img{transform:none}
 }
 </style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('in-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -418,7 +425,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     <div class="hero-visual" data-3d>
       <div class="halo" aria-hidden="true"></div>
       <canvas class="scene" data-scene="hero" aria-hidden="true"></canvas>
-      <div class="arch"><img id="hero-img" src="img/hero.webp" width="540" height="720" alt="Muhammad Imam Nurokhi, Tech Lead, at his desk with a laptop" fetchpriority="high" decoding="async"></div>
+      <div class="arch"><img id="hero-img" src="img/hero-ideas-540.webp" srcset="img/hero-ideas-540.webp 540w, img/hero-ideas-1080.webp 1080w" sizes="(max-width:640px) 360px, 430px" width="540" height="720" alt="Muhammad Imam Nurokhi at his desk, surrounded by mini figures of himself coding, planning, celebrating and playing guitar" fetchpriority="high" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -440,6 +447,12 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
         <div><strong>20+</strong><span data-i18n="f3">applications and workstreams in scope</span></div>
         <div><strong>30+</strong><span data-i18n="f4">projects documented with role and status</span></div>
       </div>
+    </div>
+    <div class="moments rv">
+      <figure><img src="img/moment-think-400.webp" srcset="img/moment-think-400.webp 400w, img/moment-think-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam at his desk, chin in hand, reading something on his laptop"><figcaption class="mono" data-i18n="mo1">THINKING IT THROUGH</figcaption></figure>
+      <figure><img src="img/moment-write-400.webp" srcset="img/moment-write-400.webp 400w, img/moment-write-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam writing notes in a notebook beside his laptop"><figcaption class="mono" data-i18n="mo2">WRITING IT DOWN</figcaption></figure>
+      <figure><img src="img/moment-frame-400.webp" srcset="img/moment-frame-400.webp 400w, img/moment-frame-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam straightening a framed photo on an office shelf"><figcaption class="mono" data-i18n="mo3">PUTTING THINGS IN PLACE</figcaption></figure>
+      <figure><img src="img/moment-coffee-400.webp" srcset="img/moment-coffee-400.webp 400w, img/moment-coffee-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam leaning by the office window with a cup of coffee"><figcaption class="mono" data-i18n="mo4">COFFEE BEFORE THE NEXT SPRINT</figcaption></figure>
     </div>
   </div>
 </section>
@@ -733,6 +746,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     ab2:"Di Nexora Technology saya memimpin tim engineering 4–5 orang untuk 20+ aplikasi internal dan klien: discovery, requirement, solution architecture, perencanaan, kontrol risiko dan perubahan, review PR, UAT, dan release gate. Saya tetap hands-on di Go, Java/Spring Boot, Node.js, React/Next.js, dan PostgreSQL.",
     ab3:"Saya juga membangun workflow engineering berbantuan AI dengan pengaman: Git worktree terisolasi, persetujuan manusia sebelum apa pun di-merge, dan audit trail untuk setiap aksi.",
     f1:"tahun di software engineering", f2:"engineer di tim yang saya pimpin", f3:"aplikasi dan workstream dalam cakupan", f4:"proyek terdokumentasi dengan peran dan status",
+    mo1:"MEMIKIRKAN SAMPAI TUNTAS", mo2:"MENULISKANNYA DULU", mo3:"MENATA YANG PERLU DITATA", mo4:"KOPI SEBELUM SPRINT BERIKUTNYA",
     "w-num":"02 / KARYA PILIHAN", "w-h":"Bukti lewat<br><em>karya nyata.</em>", "w-intro":"Platform yang saya pimpin dan bangun. Ketuk kartu untuk melihat fungsinya, peran saya, dan stack-nya.",
     fa:"Semua", fe:"Karya sebelumnya",
     nx1:"Tempat tim merencanakan dan memantau pekerjaannya: proyek, task, dan timeline dalam satu tempat, terhubung ke Slack, dengan akses berbasis peran dan task yang tersinkron dua arah dengan Service Desk. Dulu bernama NEXONE, dan kini juga menjadi dasar edisi untuk klien.",

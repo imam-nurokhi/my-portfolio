@@ -59,7 +59,7 @@ test("og:image is an absolute 1200x630 image that exists", async () => {
 
 test("hero photo is a cacheable file, not inlined base64", async () => {
   assert.doesNotMatch(readFileSync(FILE, "utf8"), /data:image\/(webp|jpe?g|png);base64/);
-  assert.equal(await page.getAttribute("#hero-img", "src"), "img/hero.webp");
+  assert.equal(await page.getAttribute("#hero-img", "src"), "img/hero-ideas-540.webp");
   assert.ok(await page.$eval("#hero-img", (i) => i.complete && i.naturalWidth > 0), "hero image did not load");
   assert.ok((await page.getAttribute("#hero-img", "alt"))?.length > 0, "hero image needs alt text");
 });
