@@ -95,11 +95,12 @@ test("Selected Work lists the agreed projects, grouped by company", async () => 
   assert.deepEqual(titles, [
     "NexProject", "KMS", "SuperApp & SSO", "NexFinance", "NEXA", "NexPOS",
     "Service Desk", "OneAlpha", "OneDataHub", "Audit-Q v1/v2", "OneGRC", "Certificate Validation",
-    "Telunjuk.com", "Independent consulting",
+    "Telunjuk.com", "Compas", "PT PLN Energi Gas", "Beli Royal Enfield",
   ]);
   const cats = await page.$$eval("#cards .pcard", (els) => els.map((e) => e.dataset.cat));
   assert.deepEqual(cats.filter((c) => c === "nexora").length, 6);
   assert.deepEqual(cats.filter((c) => c === "cbqa").length, 6);
+  assert.deepEqual(cats.filter((c) => c === "earlier").length, 4);
   assert.equal(await card("Service Desk").getAttribute("data-cat"), "cbqa");
   assert.equal(await card("Certificate Validation").getAttribute("data-cat"), "cbqa");
 });
@@ -164,13 +165,58 @@ test("headline role reads Tech Lead, Product and Project Manager", async () => {
   assert.doesNotMatch(read("public/index.html"), /SOFTWARE ARCHITECT\b|Software Architect\b/);
 });
 
-test("filters and counters match 14 projects", async () => {
-  assert.equal((await page.locator('.filter[data-f="all"] span').nth(1).textContent()).trim(), "14");
-  assert.match(await page.locator("#count").textContent(), /SHOWING 14 PROJECTS/);
+test("filters and counters match 16 projects", async () => {
+  assert.equal((await page.locator('.filter[data-f="all"] span').nth(1).textContent()).trim(), "16");
+  assert.match(await page.locator("#count").textContent(), /SHOWING 16 PROJECTS/);
   await page.click('.filter[data-f="nexora"]');
   assert.equal(await page.locator(".pcard:not([hidden])").count(), 6);
+  await page.click('.filter[data-f="earlier"]');
+  assert.equal(await page.locator(".pcard:not([hidden])").count(), 4);
   await page.click('.filter[data-f="all"]');
-  assert.equal(await page.locator(".pcard:not([hidden])").count(), 14);
+  assert.equal(await page.locator(".pcard:not([hidden])").count(), 16);
+});
+
+const SITES = {
+  "Compas": "https://compas.co.id/",
+  "PT PLN Energi Gas": "https://www.plnenergigas.co.id/",
+  "Beli Royal Enfield": "https://beliroyalenfield.com/",
+};
+
+test("Compas, PLN Energi Gas and Beli Royal Enfield link to their sites in a new tab", async () => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [title, href] of Object.entries(SITES)) {
+    const a = card(title).locator("a.c-link");
+    assert.equal(await a.count(), 1, `${title} has no site link`);
+    assert.equal(await a.getAttribute("href"), href);
+    assert.equal(await a.getAttribute("target"), "_blank");
+    assert.match(await a.getAttribute("rel"), /noopener/);
+    await a.scrollIntoViewIfNeeded();
+    const onTop = await a.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    });
+    assert.ok(onTop, `${title} link is covered by the card's click area`);
+    assert.ok((await card(title).locator(".c-desc").textContent()).trim().length > 80, `${title} needs a description`);
+  }
+  assert.equal(await card("Telunjuk.com").locator("a.c-link").count(), 0);
+});
+
+test("the project dialog shows the site link only for cards that have one", async () => {
+  await card("Compas").locator(".c-open").click();
+  const d = page.locator("#d-link");
+  assert.ok(await d.isVisible());
+  assert.equal(await d.getAttribute("href"), "https://compas.co.id/");
+  assert.equal(await d.getAttribute("target"), "_blank");
+  await page.click("#d-close");
+  await card("KMS").locator(".c-open").click();
+  assert.ok(!(await d.isVisible()), "KMS has no site link");
+  await page.click("#d-close");
+});
+
+test("independent consulting is split into client cards; the Odoo work stays in Experience", () => {
+  const html = read("public/index.html");
+  assert.ok(!html.includes("Independent consulting"));
+  assert.match(html, /data-i18n="lane">[^<]*Odoo 18/);
 });
 
 test("the 'also led' list does not repeat projects that have their own card", async () => {

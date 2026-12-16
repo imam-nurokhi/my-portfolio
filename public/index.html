@@ -202,10 +202,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard.show{transition:opacity .6s,transform .7s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
 .c-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px 24px 0;color:var(--muted)}
 .pcard h3{margin:34px 24px 10px;font-size:clamp(1.35rem,1.8vw,1.75rem);letter-spacing:-.06em;line-height:1.15}
+.c-link{position:relative;z-index:2;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;transition:border-color .2s}
+.c-link:hover,.c-link:focus-visible{border-color:currentColor}
+.d-link{display:inline-block;margin:0 0 6px;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.d-link[hidden]{display:none}
 .c-open{all:unset;cursor:pointer}
 .c-open::after{content:"";position:absolute;inset:0;z-index:1}
 .c-open:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
-.c-desc{margin:0 24px;color:var(--muted);font-size:.86rem;line-height:1.7}
+.c-desc{margin:0 24px 24px;color:var(--muted);font-size:.86rem;line-height:1.7}
 .c-role{display:none}
 .c-foot{margin-top:auto;padding:16px 24px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .c-foot span{color:var(--muted);font-size:.68rem}
@@ -450,12 +454,12 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     </div>
     <div class="controls">
       <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="filter" aria-pressed="true" data-f="all"><span data-i18n="fa">All</span><span>14</span></button>
+        <button type="button" class="filter" aria-pressed="true" data-f="all"><span data-i18n="fa">All</span><span>16</span></button>
         <button type="button" class="filter" aria-pressed="false" data-f="nexora">Nexora</button>
         <button type="button" class="filter" aria-pressed="false" data-f="cbqa">CBQA Global</button>
         <button type="button" class="filter" aria-pressed="false" data-f="earlier" data-i18n="fe">Earlier work</button>
       </div>
-      <span class="count mono" id="count" aria-live="polite">SHOWING 14 PROJECTS</span>
+      <span class="count mono" id="count" aria-live="polite">SHOWING 16 PROJECTS</span>
     </div>
 
     <div class="cards" id="cards">
@@ -564,11 +568,27 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
       </article>
 
       <article class="pcard" data-cat="earlier">
-        <div class="c-top mono"><span data-i18n="e2o">SINCE 2019</span></div>
-        <h3><button type="button" class="c-open" data-i18n="e2h">Independent consulting</button></h3>
-        <p class="c-desc" data-i18n="e2">Websites, company portals and digital sales tools for clients such as PT PLN Energi Gas and Beli Royal Enfield, plus custom Odoo 18 modules for an insurance broker.</p>
-        <p class="c-role" data-i18n="e2r">Independent consultant, part-time alongside full-time roles.</p>
-        <div class="c-foot mono"><span>Next.js · PHP · Odoo 18 (Python)</span><span class="plus" aria-hidden="true">+</span></div>
+        <div class="c-top mono"><span data-i18n="cp-o">FROM TELUNJUK.COM</span><a class="c-link" href="https://compas.co.id/" target="_blank" rel="noopener noreferrer">compas.co.id <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+        <h3><button type="button" class="c-open">Compas</button></h3>
+        <p class="c-desc" data-i18n="cp">What Telunjuk.com became: an e-commerce data-analytics company for brands that sell online in Indonesia. It tracks market share, prices and competitors across the major marketplaces, so FMCG brands can see where they stand and decide their next move.</p>
+        <p class="c-role" data-i18n="cpr">Led product engineering at Telunjuk.com, whose crawling, search and data-processing foundation Compas grew from.</p>
+        <div class="c-foot mono"><span>Crawling · Elasticsearch · Data processing · Market reports</span><span class="plus" aria-hidden="true">+</span></div>
+      </article>
+
+      <article class="pcard" data-cat="earlier">
+        <div class="c-top mono"><span data-i18n="cons">CONSULTING</span><a class="c-link" href="https://www.plnenergigas.co.id/" target="_blank" rel="noopener noreferrer">plnenergigas.co.id <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+        <h3><button type="button" class="c-open">PT PLN Energi Gas</button></h3>
+        <p class="c-desc" data-i18n="pl">A corporate website for PT PLN Energi Gas, the PLN group company that supplies natural gas by pipeline and LNG to power plants. It presents the company, its operational areas, news and community programmes to the public and partners.</p>
+        <p class="c-role" data-i18n="plr">Independent consultant, part-time alongside full-time roles.</p>
+        <div class="c-foot mono"><span>Corporate website · CMS</span><span class="plus" aria-hidden="true">+</span></div>
+      </article>
+
+      <article class="pcard" data-cat="earlier">
+        <div class="c-top mono"><span data-i18n="cons">CONSULTING</span><a class="c-link" href="https://beliroyalenfield.com/" target="_blank" rel="noopener noreferrer">beliroyalenfield.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+        <h3><button type="button" class="c-open">Beli Royal Enfield</button></h3>
+        <p class="c-desc" data-i18n="re">A sales website for an official Royal Enfield sales executive in Indonesia. Visitors compare models such as the Hunter 350, Classic 350, Himalayan 450 and Interceptor 650, check prices, and ask for an offer or book a test ride on WhatsApp.</p>
+        <p class="c-role" data-i18n="rer">Independent consultant: built the site, its model catalogue and the WhatsApp enquiry flow.</p>
+        <div class="c-foot mono"><span>Sales website · Model catalogue · WhatsApp leads</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
     </div>
     <p class="also" data-i18n="also"><strong>Also led as Tech Lead</strong> (architecture, review and release; code by the team): OneConnect, NexUMKM, NexWorkshop, NEXFLOW e-memo, ESG Score, a public-sector IT portfolio assessment, ONETOOL, a multi-tenant culinary SaaS and NEXONE Warehouse.</p>
@@ -625,7 +645,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
       <aside class="lane" aria-label="Concurrent role"><div>
         <span class="mono" style="color:var(--accent)" data-i18n="lane-k">JUN 2019 – PRESENT</span>
         <h3 data-i18n="lane-h">Running in parallel</h3>
-        <p data-i18n="lane">Independent IT consultant, part-time alongside the roles on the left.</p>
+        <p data-i18n="lane">Independent IT consultant, part-time alongside the roles on the left: client websites, and custom Odoo 18 modules for an insurance broker.</p>
       </div></aside>
     </div>
     <div class="edu">
@@ -684,6 +704,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   <div class="d-in">
     <div class="d-head mono"><span id="d-org">PROJECT</span><button type="button" class="close" id="d-close" aria-label="Close project details">✕</button></div>
     <h2 id="d-title">Project</h2>
+    <a class="d-link mono" id="d-link" target="_blank" rel="noopener noreferrer" hidden></a>
     <span class="d-label" data-i18n="d-what">WHAT IT IS</span>
     <p id="d-desc"></p>
     <span class="d-label" data-i18n="d-role">MY ROLE</span>
@@ -739,8 +760,13 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     cb4:"Platform audit multi-framework untuk governance, risk, dan compliance (GRC). Framework pertamanya, Behavior-Based Safety, sudah live: klien mengaudit banyak lokasi, skor sebuah lokasi baru dihitung setelah difinalisasi QA, dan hasilnya tampil sebagai tingkat kematangan Bradley Curve dan spider chart 10 elemen. ISO 27001, ISO 14064, SMK3, SOC, dan lainnya akan berjalan di mesin yang sama.",
     cb4r:"Business analysis dan arsitektur: aturan skor dan kematangan, alur finalisasi QA, serta mesin framework tempat standar berikutnya dipasang.",
     e1:"Market intelligence e-commerce: melacak harga produk di berbagai marketplace secara otomatis dan mengolahnya menjadi laporan, dengan crawling, SEO, dan pengolahan data skala besar. Produk ini kemudian berganti nama menjadi Compas (compas.co.id).", e1r:"Product Development Team Lead.",
-    e2o:"SEJAK 2019", e2h:"Konsultan independen", e2:"Website, portal perusahaan, dan alat penjualan digital untuk klien seperti PT PLN Energi Gas dan Beli Royal Enfield, serta modul Odoo 18 kustom untuk perusahaan pialang asuransi.",
-    e2r:"Konsultan independen, paruh waktu di samping pekerjaan utama.",
+    "cp-o":"DARI TELUNJUK.COM", cons:"KONSULTASI",
+    cp:"Wujud Telunjuk.com saat ini: perusahaan analitik data e-commerce untuk brand yang berjualan online di Indonesia. Compas memantau pangsa pasar, harga, dan kompetitor di marketplace besar, sehingga brand FMCG tahu posisinya dan bisa menentukan langkah berikutnya.",
+    cpr:"Memimpin product engineering di Telunjuk.com, yang fondasi crawling, pencarian, dan pengolahan datanya menjadi cikal bakal Compas.",
+    pl:"Website korporat PT PLN Energi Gas, perusahaan grup PLN yang memasok gas alam lewat pipa dan LNG untuk pembangkit listrik. Website ini memperkenalkan perusahaan, wilayah operasional, berita, dan program kemasyarakatannya kepada publik dan mitra.",
+    plr:"Konsultan independen, paruh waktu di samping pekerjaan utama.",
+    re:"Website penjualan untuk sales executive resmi Royal Enfield di Indonesia. Pengunjung bisa membandingkan model seperti Hunter 350, Classic 350, Himalayan 450, dan Interceptor 650, melihat harga, lalu meminta penawaran atau menjadwalkan test ride lewat WhatsApp.",
+    rer:"Konsultan independen: membangun website, katalog model, dan alur pertanyaan lewat WhatsApp.",
     also:"<strong>Juga dipimpin sebagai Tech Lead</strong> (arsitektur, review, dan rilis; kode oleh tim): OneConnect, NexUMKM, NexWorkshop, e-memo NEXFLOW, ESG Score, asesmen portofolio TI sektor publik, ONETOOL, SaaS kuliner multi-tenant, dan NEXONE Warehouse.",
     "ai-num":"03 / ENGINEERING BERBANTUAN AI", "ai-h":"AI yang minta izin<br><em>sebelum merge.</em>",
     "ai-intro":"Saya tidak melatih model. Saya membangun kontrol agar tim bisa memakai coding agent dengan aman: izin terbatas, workspace terisolasi, persetujuan manusia, dan log setiap aksi.",
@@ -759,7 +785,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     j5:"Memimpin engineering Telunjuk.com (kini Compas), platform market intelligence e-commerce dan pelacakan harga.",
     j6:"CMS, web crawler, scheduled job, search, dan caching dengan PHP, MySQL, Elasticsearch, SOLR, dan Redis.",
     j7:"Aplikasi registrasi tamu, reservasi ruangan, dan manajemen task dengan CodeIgniter dan MySQL.",
-    "lane-k":"JUN 2019 – SEKARANG", "lane-h":"Berjalan paralel", lane:"Konsultan TI independen, paruh waktu di samping peran di sebelah kiri.",
+    "lane-k":"JUN 2019 – SEKARANG", "lane-h":"Berjalan paralel", lane:"Konsultan TI independen, paruh waktu di samping peran di sebelah kiri: website klien, serta modul Odoo 18 kustom untuk perusahaan pialang asuransi.",
     "ed-k":"PENDIDIKAN", "ed-h":"Diploma Teknologi Informasi", "ce-k":"SERTIFIKASI", ce:"Data Privacy Protection in Organizations (2024), Advanced SQL for Data Scientists (2019)",
     "la-k":"BAHASA", "la-h":"Indonesia, Inggris", la:"Native, dan profesional",
     "t-num":"05 / TOOLKIT", "t-h":"Dibangun untuk<br><em>beradaptasi.</em>", "t-intro":"Teknologi terus berubah. Prinsipnya tetap: jelas, pragmatis, mudah dirawat, dan berdampak nyata.",
@@ -861,6 +887,8 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     lastFocus=$('.c-open',card);
     $('#d-org').textContent=$('.c-top span',card).textContent;
     $('#d-title').textContent=$('.c-open',card).textContent;
+    var cl=$('.c-link',card), dl=$('#d-link');
+    if(cl){ dl.setAttribute('href',cl.getAttribute('href')); dl.innerHTML=cl.innerHTML; dl.hidden=false; } else { dl.removeAttribute('href'); dl.hidden=true; }
     $('#d-desc').innerHTML=$('.c-desc',card).innerHTML;
     $('#d-role').innerHTML=$('.c-role',card).innerHTML;
     $('#d-stack').textContent=$('.c-foot span',card).textContent.replace(/ · /g,', ');

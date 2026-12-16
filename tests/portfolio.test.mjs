@@ -38,7 +38,7 @@ test("core sections are kept", async () => {
   for (const id of ["top", "about", "work", "ai", "experience", "toolkit", "contact"]) {
     assert.equal(await page.locator(`section#${id}`).count(), 1, `missing #${id}`);
   }
-  assert.equal(await page.locator(".pcard").count(), 14);
+  assert.equal(await page.locator(".pcard").count(), 16);
   assert.equal(await page.locator(".jobs > li").count(), 7);
   assert.equal(await page.locator(".skill").count(), 6);
   assert.equal(await page.locator('a[href^="mailto:mimamnuro@gmail.com"]').count() >= 1, true);
