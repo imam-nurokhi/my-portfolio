@@ -177,11 +177,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .facts div{padding:26px 14px 26px 0;border-bottom:1px solid var(--line)}
 .facts div:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}
 .facts strong{display:block;font-weight:800;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-.06em;line-height:1}
-.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin-top:clamp(56px,8vw,100px)}
-.moments figure{margin:0}
-.moments img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 40px rgba(12,24,48,.08);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.moments figure:hover img{transform:translateY(-6px)}
-.moments figcaption{color:var(--muted);margin-top:12px}
 .facts span{display:block;color:var(--muted);font-size:.85rem;margin-top:6px;line-height:1.4}
 /* ===== work ===== */
 .work{background:var(--paper);padding:clamp(90px,11vw,140px) 0}
@@ -248,9 +243,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
 .ai-list h3{margin:0;font-size:1.15rem;letter-spacing:-.04em}
 .pill{flex:none;font:.64rem var(--mono);letter-spacing:.05em;padding:4px 9px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
 .ai-list p{margin:8px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
-.evidence{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--line);padding-top:28px}
-.evidence strong{display:block;font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.06em;line-height:1}
-.evidence span{display:block;color:var(--muted);font-size:.85rem;margin-top:8px;line-height:1.5}
 
 /* ===== experience ===== */
 .xp{background:var(--paper);padding:clamp(90px,11vw,140px) 0}
@@ -324,7 +316,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   .craft-side{position:static}
 }
 @media (max-width:640px){
-  .moments{grid-template-columns:repeat(2,minmax(0,1fr))}
   :root{--head:68px}
   .wrap{width:calc(100% - 36px)}
   .top{padding:0 18px}
@@ -348,7 +339,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   .cards{grid-template-columns:1fr}
   .pcard{min-height:0}
   .pcard h3{margin-top:26px}
-  .evidence{grid-template-columns:1fr;gap:20px}
   .edu{grid-template-columns:1fr}
   .skill{grid-template-columns:26px 1fr 20px;gap:10px;padding:26px 0}
   .c-links{grid-template-columns:1fr}
@@ -361,7 +351,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .pcard.pre{opacity:1;transform:none}
   .arch img{transform:none;height:100%}
-  .moments figure:hover img{transform:none}
 }
 </style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('in-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -447,12 +436,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
         <div><strong>20+</strong><span data-i18n="f3">applications and workstreams in scope</span></div>
         <div><strong>30+</strong><span data-i18n="f4">projects documented with role and status</span></div>
       </div>
-    </div>
-    <div class="moments rv">
-      <figure><img src="img/moment-think-400.webp" srcset="img/moment-think-400.webp 400w, img/moment-think-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam at his desk, chin in hand, reading something on his laptop"><figcaption class="mono" data-i18n="mo1">THINKING IT THROUGH</figcaption></figure>
-      <figure><img src="img/moment-write-400.webp" srcset="img/moment-write-400.webp 400w, img/moment-write-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam writing notes in a notebook beside his laptop"><figcaption class="mono" data-i18n="mo2">WRITING IT DOWN</figcaption></figure>
-      <figure><img src="img/moment-frame-400.webp" srcset="img/moment-frame-400.webp 400w, img/moment-frame-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam straightening a framed photo on an office shelf"><figcaption class="mono" data-i18n="mo3">PUTTING THINGS IN PLACE</figcaption></figure>
-      <figure><img src="img/moment-coffee-400.webp" srcset="img/moment-coffee-400.webp 400w, img/moment-coffee-800.webp 800w" sizes="(max-width:640px) 45vw, 22vw" width="400" height="600" loading="lazy" decoding="async" alt="Imam leaning by the office window with a cup of coffee"><figcaption class="mono" data-i18n="mo4">COFFEE BEFORE THE NEXT SPRINT</figcaption></figure>
     </div>
   </div>
 </section>
@@ -626,10 +609,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
         <li><header><h3>Requirement Readiness Assistant</h3><span class="pill" style="--c:var(--g3)">PILOT</span></header>
           <p data-i18n="ai5">A rule-grounded widget inside prototypes that answers with citations and captures sign-off, piloted with 10 stakeholder reviewers.</p></li>
     </ul>
-    <div class="evidence">
-      <div class="rv"><strong>366</strong><span data-i18n="ev3">automated tests that check the AI Agent’s safety rules (separate workspaces, no push, approval before merge); all passed at the 19 Sep check</span></div>
-      <div class="rv"><strong>100%</strong><span data-i18n="ev4">of test questions the Academy learning assistant can answer correctly, up from 63% in its first evaluation</span></div>
-    </div>
   </div>
 </section>
 
@@ -746,7 +725,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     ab2:"Di Nexora Technology saya memimpin tim engineering 4–5 orang untuk 20+ aplikasi internal dan klien: discovery, requirement, solution architecture, perencanaan, kontrol risiko dan perubahan, review PR, UAT, dan release gate. Saya tetap hands-on di Go, Java/Spring Boot, Node.js, React/Next.js, dan PostgreSQL.",
     ab3:"Saya juga membangun workflow engineering berbantuan AI dengan pengaman: Git worktree terisolasi, persetujuan manusia sebelum apa pun di-merge, dan audit trail untuk setiap aksi.",
     f1:"tahun di software engineering", f2:"engineer di tim yang saya pimpin", f3:"aplikasi dan workstream dalam cakupan", f4:"proyek terdokumentasi dengan peran dan status",
-    mo1:"MEMIKIRKAN SAMPAI TUNTAS", mo2:"MENULISKANNYA DULU", mo3:"MENATA YANG PERLU DITATA", mo4:"KOPI SEBELUM SPRINT BERIKUTNYA",
     "w-num":"02 / KARYA PILIHAN", "w-h":"Bukti lewat<br><em>karya nyata.</em>", "w-intro":"Platform yang saya pimpin dan bangun. Ketuk kartu untuk melihat fungsinya, peran saya, dan stack-nya.",
     fa:"Semua", fe:"Karya sebelumnya",
     nx1:"Tempat tim merencanakan dan memantau pekerjaannya: proyek, task, dan timeline dalam satu tempat, terhubung ke Slack, dengan akses berbasis peran dan task yang tersinkron dua arah dengan Service Desk. Dulu bernama NEXONE, dan kini juga menjadi dasar edisi untuk klien.",
@@ -789,7 +767,6 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     ai2:"Tanya-jawab produk read-only untuk staf non-teknis, dijawab dari knowledge base yang dikurasi dan sudah dipindai dari secret, dengan failover antar provider.",
     ai3:"Kirim rekaman meeting lewat Telegram, terima notulen berisi keputusan dan action item. Transkripsi berjalan lokal; meeting panjang dipotong dan bisa dilanjutkan. Unggahan yang sangat besar masih diverifikasi.",
     ai5:"Widget berbasis aturan di dalam prototipe yang menjawab dengan sitasi dan mencatat sign-off, diuji coba bersama 10 reviewer stakeholder.",
-    ev3:"tes otomatis yang memastikan aturan keamanan AI Agent (workspace terpisah, tanpa push, persetujuan sebelum merge) tetap berlaku; semuanya lulus pada pengecekan 19 Sep", ev4:"pertanyaan uji yang bisa dijawab dengan benar oleh asisten belajar Academy, naik dari 63% pada evaluasi pertamanya",
     "x-num":"04 / PENGALAMAN", "x-h":"Sebelas tahun,<br><em>sudah rilis.</em>",
     j1t:"DES 2025 – SEKARANG", j2t:"FEB 2024 – DES 2025", j3t:"NOV 2022 – FEB 2024", j4t:"MEI – OKT 2021", j5t:"JUL 2019 – FEB 2021", j6t:"DES 2015 – JUL 2019", j7t:"AGU – NOV 2015",
     j1:"Memimpin tim 4–5 orang (software, DevOps, QA) untuk 20+ aplikasi grup dan klien, dari kickoff sampai go-live. Menulis SPEC-001 dan standar development tim; menjalankan perencanaan, triase defect, dan review PR; melaporkan status dengan development, staging, UAT, dan produksi dipisahkan.",

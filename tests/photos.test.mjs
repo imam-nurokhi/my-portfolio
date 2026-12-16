@@ -1,5 +1,5 @@
-// Portrait set: the "Same person, bigger ideas" picture in the hero and four
-// work-day photos in About. Runs against public/index.html, or BASE_URL.
+// Hero portrait: the "Same person, bigger ideas" picture. The About photo row
+// was removed on request. Runs against public/index.html, or BASE_URL.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -10,7 +10,6 @@ const pub = (p) => fileURLToPath(new URL(`../public/${p}`, import.meta.url));
 const FILE = pub("index.html");
 const HTML = readFileSync(FILE, "utf8");
 const URL_UNDER_TEST = process.env.BASE_URL || pathToFileURL(FILE).href;
-const MOMENTS = ["think", "write", "frame", "coffee"];
 
 let browser;
 before(async () => { browser = await chromium.launch(); });
@@ -25,8 +24,9 @@ const open = async (width, height = 900) => {
   return { page, errors };
 };
 
-test("photo files exist in two sizes and stay light", () => {
-  const files = [["hero-ideas", [540, 1080]], ...MOMENTS.map((m) => [`moment-${m}`, [400, 800]])];
+test("hero photo exists in two sizes and stays light; About photos are not shipped", () => {
+  for (const m of ["think", "write", "frame", "coffee"]) for (const w of [400, 800]) assert.ok(!existsSync(pub(`img/moment-${m}-${w}.webp`)), `moment-${m}-${w}.webp still shipped`);
+  const files = [["hero-ideas", [540, 1080]]];
   for (const [name, widths] of files) for (const w of widths) {
     const f = pub(`img/${name}-${w}.webp`);
     assert.ok(existsSync(f), `${f} missing`);
@@ -43,20 +43,8 @@ test("hero shows the 'bigger ideas' picture with a retina source", () => {
   assert.match(img, /fetchpriority="high"/);
 });
 
-test("About has four captioned work-day photos, lazy-loaded with sizes", () => {
-  const block = HTML.match(/<div class="moments[^"]*"[\s\S]*?<\/div>/)?.[0];
-  assert.ok(block, "About photo row missing");
-  const figs = block.match(/<figure[\s\S]*?<\/figure>/g) || [];
-  assert.equal(figs.length, 4);
-  figs.forEach((f, i) => {
-    assert.match(f, new RegExp(`src="img/moment-${MOMENTS[i]}-400\\.webp"`));
-    assert.match(f, new RegExp(`srcset="img/moment-${MOMENTS[i]}-400\\.webp 400w, img/moment-${MOMENTS[i]}-800\\.webp 800w"`));
-    assert.match(f, /width="400" height="600"/);
-    assert.match(f, /loading="lazy"/);
-    assert.match(f, /alt="[^"]{15,}"/);
-    assert.match(f, /<figcaption[^>]*data-i18n="mo\d"/);
-  });
-  assert.ok(HTML.indexOf('class="moments') > HTML.indexOf('id="about"') && HTML.indexOf('class="moments') < HTML.indexOf('id="work"'), "photos belong in About");
+test("About has no photo row (removed on request)", () => {
+  assert.doesNotMatch(HTML, /class="moments|moment-|data-i18n="mo\d"|\.moments/);
 });
 
 test("structured data and social cards carry a photo of the person", () => {
@@ -64,34 +52,12 @@ test("structured data and social cards carry a photo of the person", () => {
   assert.match(person, /"image":"https:\/\/mimamnurokhi\.my\.id\/img\/hero-ideas-1080\.webp"/);
 });
 
-for (const [width, cols] of [[1280, 4], [768, 4], [390, 2]]) {
-  test(`photos load and fit at ${width}px (${cols} per row)`, async () => {
+test("hero photo loads at desktop and phone widths", async () => {
+  for (const width of [1280, 390]) {
     const { page, errors } = await open(width);
-    await page.locator(".moments").scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll(".moments img")].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 10000 });
-    const r = await page.evaluate(() => {
-      const figs = [...document.querySelectorAll(".moments figure")].map((f) => f.getBoundingClientRect());
-      return {
-        rows: new Set(figs.map((b) => Math.round(b.top))).size,
-        overflow: document.documentElement.scrollWidth - innerWidth,
-        hero: (() => { const i = document.querySelector("#hero-img"); return i.complete && i.naturalWidth > 0; })(),
-        ratio: figs[0].height / figs[0].width,
-      };
-    });
-    assert.equal(r.rows, 4 / cols, `expected ${cols} per row`);
-    assert.ok(r.overflow <= 0, `horizontal overflow ${r.overflow}px`);
-    assert.ok(r.hero, "hero image did not load");
-    assert.ok(r.ratio > 1.3, "photos keep their portrait shape");
+    assert.ok(await page.$eval("#hero-img", (i) => i.complete && i.naturalWidth > 0), `hero image did not load at ${width}px`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);
     assert.deepEqual(errors, []);
     await page.close();
-  });
-}
-
-test("captions switch to Indonesian", async () => {
-  const { page } = await open(1280);
-  const en = await page.locator(".moments figcaption").first().textContent();
-  await page.click("#lang");
-  const id = await page.locator(".moments figcaption").first().textContent();
-  assert.notEqual(id.trim(), en.trim());
-  await page.close();
+  }
 });

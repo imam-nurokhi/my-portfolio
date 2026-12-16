@@ -149,14 +149,13 @@ test("About facts stack under the copy on mobile", async () => {
   await p.close();
 });
 
-test("the AI lab names the AI Agent and explains its numbers", async () => {
+test("the AI lab names the AI Agent and shows no test-count numbers", async () => {
   const heads = await page.$$eval(".ai-list h3", (els) => els.map((e) => e.textContent.trim()));
   assert.equal(heads[0], "AI Agent");
   const html = read("public/index.html");
   assert.ok(!/Agent Harness|core harness tests|tes inti harness/.test(html), "old harness wording remains");
-  const ev = await page.locator(".evidence").textContent();
-  assert.match(ev, /automated tests/);
-  assert.match(ev, /test questions/);
+  assert.equal(await page.locator(".evidence").count(), 0, "the 366 / 100% block was removed on request");
+  assert.doesNotMatch(html, /\bev[34]\b|366|63%|\.evidence/);
 });
 
 test("headline role reads Tech Lead, Product and Project Manager", async () => {
