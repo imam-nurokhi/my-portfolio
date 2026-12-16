@@ -524,15 +524,15 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
         <h3><button type="button" class="c-open">OneAlpha</button></h3>
         <p class="c-desc" data-i18n="cb1">The certification body’s core system. It follows each client from first enquiry to proposal, project, audit and the certificate issued at the end, so sales, auditors and management all work from one record.</p>
         <p class="c-role" data-i18n="cb1r">Principal engineer and architect for the modernisation: per-standard certificate issuance, integrated audit reports, approval guards, auditor man-days, an HRIS module and an end-to-end QA harness.</p>
-        <div class="c-foot mono"><span>React · MUI · Keycloak · Java 21 · Spring Boot · PostGIS</span><span class="plus" aria-hidden="true">+</span></div>
+        <div class="c-foot mono"><span>React · MUI · Java 21 · Spring Boot · PostGIS</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
         <div class="c-top mono"><span>CBQA GLOBAL</span></div>
         <h3><button type="button" class="c-open">OneDataHub</button></h3>
         <p class="c-desc" data-i18n="cb2">The master list of auditors and what they are qualified for: certifications, standards and industry (EA) codes. It decides who can be assigned to an audit, so every audit gets a qualified auditor.</p>
-        <p class="c-role" data-i18n="cb2r">Architecture and integration, including Keycloak SSO and competency rules.</p>
-        <div class="c-foot mono"><span>React · Ant Design · Keycloak · Spring Boot</span><span class="plus" aria-hidden="true">+</span></div>
+        <p class="c-role" data-i18n="cb2r">Architecture and integration, including the auditor competency rules.</p>
+        <div class="c-foot mono"><span>React · Ant Design · Spring Boot</span><span class="plus" aria-hidden="true">+</span></div>
       </article>
 
       <article class="pcard" data-cat="cbqa">
@@ -667,7 +667,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     <div>
       <div class="skill rv"><span class="mono">01</span><div><h3 data-i18n="s1h">Leadership &amp; delivery</h3><p data-i18n="s1">Technical leadership, mentoring, Agile/Scrum, roadmaps and forecasts, UAT and release gates, stakeholder management.</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
       <div class="skill rv"><span class="mono">02</span><div><h3 data-i18n="s2h">Business analysis</h3><p data-i18n="s2">Discovery, PRDs, business rules, gap analysis, prototype reviews, UAT scenarios, build-or-buy decisions.</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
-      <div class="skill rv"><span class="mono">03</span><div><h3 data-i18n="s3h">Architecture</h3><p data-i18n="s3">System design, microservices, API contracts, multi-tenant SaaS, RBAC, SSO with Keycloak and OIDC (Auth Code + PKCE), data modelling.</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
+      <div class="skill rv"><span class="mono">03</span><div><h3 data-i18n="s3h">Architecture</h3><p data-i18n="s3">System design, microservices, API contracts, multi-tenant SaaS, RBAC, SSO with OIDC (Auth Code + PKCE), data modelling.</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
       <div class="skill rv"><span class="mono">04</span><div><h3>Backend &amp; data</h3><p>Go (Gin, GORM, pgx), Java 21/Spring Boot, Node.js (Express, NestJS), PHP/Laravel, PostgreSQL/PostGIS, MySQL, Redis, Elasticsearch</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
       <div class="skill rv"><span class="mono">05</span><div><h3>Frontend &amp; platform</h3><p>React, Next.js, TypeScript, Tailwind CSS, Ionic, Docker, Linux, Nginx/Traefik, GitHub Actions, Prometheus, Grafana, Playwright</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
       <div class="skill rv"><span class="mono">06</span><div><h3 data-i18n="s6h">AI &amp; automation</h3><p data-i18n="s6">Claude Code, Codex CLI, MCP, Git worktrees, approval-gated agent pipelines, faster-whisper, Telegram, Slack and Outline APIs.</p></div><svg class="ar" aria-hidden="true"><use href="#ne"/></svg></div>
@@ -754,7 +754,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     cb1:"Sistem inti lembaga sertifikasi. Mengikuti setiap klien dari pertanyaan pertama ke proposal, proyek, audit, hingga sertifikat yang terbit di akhir, sehingga tim sales, auditor, dan manajemen bekerja dari satu catatan yang sama.",
     cb1r:"Engineer utama dan arsitek modernisasi: penerbitan sertifikat per standar, laporan audit terintegrasi, approval guard, man-days auditor, modul HRIS, dan harness QA end-to-end.",
     cb2:"Daftar induk auditor dan kualifikasinya: sertifikasi, standar, dan kode industri (EA). Sistem ini menentukan siapa yang boleh ditugaskan ke sebuah audit, sehingga setiap audit ditangani auditor yang kompeten.",
-    cb2r:"Arsitektur dan integrasi, termasuk SSO Keycloak dan aturan kompetensi.",
+    cb2r:"Arsitektur dan integrasi, termasuk aturan kompetensi auditor.",
     cb3:"Aplikasi audit generasi sebelumnya. Masih dipakai selama pekerjaan dipindahkan ke OneAlpha melalui jalur migrasi yang terdokumentasi.",
     cb3r:"Engineering langsung. Mendokumentasikan riwayat dan rencana migrasinya, serta menyiapkan CD berbasis pull dengan rollback otomatis untuk environment dev.",
     cb4:"Platform audit multi-framework untuk governance, risk, dan compliance (GRC). Framework pertamanya, Behavior-Based Safety, sudah live: klien mengaudit banyak lokasi, skor sebuah lokasi baru dihitung setelah difinalisasi QA, dan hasilnya tampil sebagai tingkat kematangan Bradley Curve dan spider chart 10 elemen. ISO 27001, ISO 14064, SMK3, SOC, dan lainnya akan berjalan di mesin yang sama.",
@@ -791,7 +791,7 @@ dialog.detail[open]{animation:pop .35s cubic-bezier(.22,1,.36,1)}
     "t-num":"05 / TOOLKIT", "t-h":"Dibangun untuk<br><em>beradaptasi.</em>", "t-intro":"Teknologi terus berubah. Prinsipnya tetap: jelas, pragmatis, mudah dirawat, dan berdampak nyata.",
     s1h:"Kepemimpinan &amp; delivery", s1:"Technical leadership, mentoring, Agile/Scrum, roadmap dan forecast, UAT dan release gate, manajemen stakeholder.",
     s2h:"Business analysis", s2:"Discovery, PRD, aturan bisnis, gap analysis, review prototipe, skenario UAT, keputusan build atau buy.",
-    s3h:"Arsitektur", s3:"System design, microservices, kontrak API, SaaS multi-tenant, RBAC, SSO dengan Keycloak dan OIDC (Auth Code + PKCE), pemodelan data.",
+    s3h:"Arsitektur", s3:"System design, microservices, kontrak API, SaaS multi-tenant, RBAC, SSO dengan OIDC (Auth Code + PKCE), pemodelan data.",
     s6h:"AI &amp; otomasi", s6:"Claude Code, Codex CLI, MCP, Git worktree, pipeline agen dengan approval gate, faster-whisper, API Telegram, Slack, dan Outline.",
     avail:"Terbuka untuk peran Tech Lead / Arsitek remote · GMT+7 · zona APAC, AU/NZ dan overlap AS", "cv-dl":"Unduh CV",
     "c-num":"06 / HUBUNGI SAYA", "c-k":"MENCARI TECH LEAD ATAU ARSITEK?", "c-l1":"Mari buat", "c-l2":"lebih berarti.",

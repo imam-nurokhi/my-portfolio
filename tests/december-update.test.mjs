@@ -240,3 +240,7 @@ test("header subtitle reads Tech Lead, Product and Project Manager and does not 
     await p.close();
   }
 });
+
+test("Keycloak is gone: it was never implemented", () => {
+  for (const f of ["public/index.html", "scripts/cv.html"]) assert.doesNotMatch(read(f), /keycloak/i, f);
+});

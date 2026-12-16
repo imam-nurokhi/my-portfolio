@@ -43,6 +43,7 @@ test("CV names current projects, including OneGRC", { skip: !hasPoppler }, () =>
   assert.ok(t.includes("OneGRC (client: CBQA Global)"), "missing OneGRC");
   assert.match(t, /Behavior-\s?Based Safety/);
   assert.doesNotMatch(t, /Tolan/);
+  assert.doesNotMatch(t, /Keycloak/i);
 });
 
 test("CV carries the OrgScale content", { skip: !hasPoppler }, () => {
