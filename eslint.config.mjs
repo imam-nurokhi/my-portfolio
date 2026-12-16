@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated three.js bundle (npm run scenes).
     "public/js/**",
+    // Built company-profile sub-sites (scripts/build-compro.mjs).
+    "public/portfolio/**",
   ]),
 ]);
 

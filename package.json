@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.mjs",
     "assets": "node scripts/build-assets.mjs",
+    "compro": "node scripts/build-compro.mjs compro-1 ../compro-1 && node scripts/build-compro.mjs compro-2 ../compro-2",
     "scenes": "esbuild scripts/scenes.src.mjs --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=public/js/scenes.js"
   },
   "dependencies": {

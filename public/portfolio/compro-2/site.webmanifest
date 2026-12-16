@@ -1,0 +1,19 @@
+{
+  "name": "Nexora",
+  "short_name": "Nexora",
+  "icons": [
+    {
+      "src": "/portfolio/compro-2/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/portfolio/compro-2/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#152d4f",
+  "background_color": "#f7f5f0",
+  "display": "standalone"
+}
