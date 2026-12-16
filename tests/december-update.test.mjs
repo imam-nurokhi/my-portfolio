@@ -244,3 +244,14 @@ test("header subtitle reads Tech Lead, Product and Project Manager and does not 
 test("Keycloak is gone: it was never implemented", () => {
   for (const f of ["public/index.html", "scripts/cv.html"]) assert.doesNotMatch(read(f), /keycloak/i, f);
 });
+
+test("Contact asks for the new role, in English and Indonesian", async () => {
+  const p = await browser.newPage();
+  await p.goto(URL_UNDER_TEST, { waitUntil: "load" });
+  assert.equal((await p.locator('[data-i18n="c-k"]').textContent()).trim(), "HIRING A TECH LEAD, PRODUCT OR PROJECT MANAGER?");
+  await p.click("#lang");
+  assert.equal((await p.locator('[data-i18n="c-k"]').textContent()).trim(), "MENCARI TECH LEAD, PRODUCT ATAU PROJECT MANAGER?");
+  await p.close();
+  assert.doesNotMatch(read("public/index.html"), /Architect roles|OR ARCHITECT|Arsitek remote|ATAU ARSITEK/);
+  assert.doesNotMatch(read("scripts/cv.html"), /Tech Lead and software architect/);
+});

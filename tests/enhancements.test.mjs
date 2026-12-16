@@ -87,7 +87,7 @@ test("remote availability is stated in the hero and contact", async () => {
   assert.equal(await avail.count(), 1);
   assert.equal(
     (await avail.textContent()).trim(),
-    "Open to remote Tech Lead / Architect roles · GMT+7 · APAC, AU/NZ and US-overlap hours"
+    "Open to remote Tech Lead, Product or Project Manager roles · GMT+7 · APAC, AU/NZ and US-overlap hours"
   );
   // it sits above the "Hiring a tech lead" prompt
   const order = await page.$$eval("#contact .avail, #contact .c-main > p.mono", (els) => els.map((e) => e.className));
@@ -99,7 +99,7 @@ test("Indonesian toggle translates availability and meta description", async () 
   await page.click("#lang");
   assert.equal(
     (await page.locator("#contact .avail").textContent()).trim(),
-    "Terbuka untuk peran Tech Lead / Arsitek remote · GMT+7 · zona APAC, AU/NZ dan overlap AS"
+    "Terbuka untuk peran remote Tech Lead, Product atau Project Manager · GMT+7 · zona APAC, AU/NZ dan overlap AS"
   );
   const idDesc = await page.getAttribute('meta[name="description"]', "content");
   assert.notEqual(idDesc, enDesc);
