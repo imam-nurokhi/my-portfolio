@@ -224,3 +224,19 @@ test("the 'also led' list does not repeat projects that have their own card", as
   for (const n of ["NexUMKM", "NexWorkshop"]) assert.ok(also.includes(n), `missing ${n}`);
   for (const n of ["NEXA", "NexPOS", "NEXONE SME"]) assert.ok(!also.includes(n), `${n} should not be in the list`);
 });
+
+test("header subtitle reads Tech Lead, Product and Project Manager and does not collide with the nav", async () => {
+  assert.equal((await page.locator('[data-i18n="brandsub"]').textContent()).trim(), "TECH LEAD, PRODUCT AND PROJECT MANAGER");
+  assert.doesNotMatch(read("public/index.html"), /TECH LEAD \/ ARCHITECTURE|TECH LEAD \/ ARSITEKTUR/);
+  for (const width of [1440, 1280, 1180, 1024, 768, 390]) {
+    const p = await browser.newPage({ viewport: { width, height: 800 } });
+    await p.goto(URL_UNDER_TEST, { waitUntil: "load" });
+    const overlap = await p.evaluate(() => {
+      const brand = document.querySelector(".brand").getBoundingClientRect();
+      const others = [...document.querySelectorAll(".nav, .actions")].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+      return others.some((r) => r.left < brand.right && r.right > brand.left && r.top < brand.bottom && r.bottom > brand.top);
+    });
+    assert.ok(!overlap, `header items overlap at ${width}px`);
+    await p.close();
+  }
+});
